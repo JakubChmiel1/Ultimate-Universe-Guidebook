@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+              <defs>
+                <radialGradient id="emblem-aura"><stop stop-color="#7657c4" stop-opacity=".24"/><stop offset="1" stop-color="#7657c4" stop-opacity="0"/></radialGradient>
+                <linearGradient id="emblem-planet" x1="50" y1="45" x2="108" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#b7a4ef"/><stop offset=".42" stop-color="#7263b5"/><stop offset="1" stop-color="#342c65"/></linearGradient>
+                <linearGradient id="emblem-ring" x1="17" y1="111" x2="144" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#7774ca"/><stop offset=".5" stop-color="#d2bbf5"/><stop offset="1" stop-color="#edb98d"/></linearGradient>
+                <clipPath id="emblem-clip"><circle cx="80" cy="80" r="34"/></clipPath>
+              </defs>
+              <circle cx="80" cy="80" r="77" fill="url(#emblem-aura)"/>
+              <circle cx="80" cy="80" r="57" stroke="#9c8ac4" stroke-width=".65" stroke-opacity=".2"/>
+              <ellipse cx="80" cy="80" rx="68" ry="22" transform="rotate(-28 80 80)" stroke="#b1a1d6" stroke-width="1.7" stroke-opacity=".6"/>
+              <g class="logo-planet">
+                <circle cx="80" cy="80" r="34" fill="url(#emblem-planet)"/>
+                <g clip-path="url(#emblem-clip)"><path d="M91 42c-21 25-16 58 13 77h23V41Z" fill="#292044" opacity=".55"/><path d="M41 66c21 6 40 2 61-8M41 80c24 6 44 1 61-7M47 94c24 3 35-1 48-5" stroke="#d0c0fa" stroke-width="4" stroke-opacity=".16"/></g>
+                <path d="M52 65a31 31 0 0 1 26-16" stroke="#ede3ff" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <path d="M20 106c-15 24 31 17 70-4s68-45 52-49" stroke="url(#emblem-ring)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M24 113c14 3 35-3 55-12" stroke="#d9c9f8" stroke-width="1" stroke-opacity=".55"/>
+              <g class="logo-satellite"><circle cx="137" cy="80" r="3" fill="#b9ceee"/><circle cx="137" cy="80" r="6" fill="#9fbce5" fill-opacity=".1"/></g>
+              <path class="logo-spark" d="m117 30 2.4 6.6L126 39l-6.6 2.4L117 48l-2.4-6.6L108 39l6.6-2.4Z" fill="#e9bd94"/>
+              <circle cx="31" cy="47" r="1.7" fill="#b4a2d4"/><circle cx="107" cy="131" r="1.4" fill="#9aaacb"/>
+            </svg>

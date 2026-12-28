@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The mark stays inside the central 66dp safe zone, independent of the launcher mask. -->
+    <path android:strokeColor="#62517e" android:strokeAlpha="0.5" android:strokeWidth="0.65" android:fillColor="#00000000"
+        android:pathData="M84,54a30,30 0,1 0,-60 0a30,30 0,1 0,60 0"/>
+    <path android:strokeColor="#9b87bf" android:strokeWidth="1.3" android:fillColor="#00000000"
+        android:pathData="M84,38A34,11 -28,0 0,24 70A34,11 -28,0 0,84 38"/>
+    <path android:fillColor="#927ac9"
+        android:pathData="M73,54a19,19 0,1 0,-38 0a19,19 0,1 0,38 0"/>
+    <group>
+        <clip-path android:pathData="M73,54a19,19 0,1 0,-38 0a19,19 0,1 0,38 0"/>
+        <path android:fillColor="#4a376e" android:pathData="M60,33C46,48 51,65 67,75H81V33Z"/>
+        <path android:strokeColor="#d0b8f5" android:strokeAlpha="0.22" android:strokeWidth="2.6" android:fillColor="#00000000"
+            android:pathData="M31,47C46,51 57,48 66,42M30,56C46,59 56,54 66,51M34,64C46,67 56,61 62,60"/>
+    </group>
+    <path android:strokeColor="#e5d6ff" android:strokeWidth="1.6" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M38,46C42,39 47,36 53,36"/>
+    <path android:strokeColor="#d0b9ee" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M25,67C16,82 62,62 77,47C85,39 88,34 83,36"/>
+    <path android:fillColor="#edbf96" android:pathData="M72,27l1.5,4.5L78,33l-4.5,1.5L72,39l-1.5,-4.5L66,33l4.5,-1.5Z"/>
+    <path android:fillColor="#b4c8ee" android:pathData="M83.5,55a1.5,1.5 0,1 0,-3 0a1.5,1.5 0,1 0,3 0"/>
+</vector>

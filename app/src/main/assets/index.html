@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#050509"/>
+  <meta name="description" content="Ultimate Universe Guidebook. Wielkie pytania o kosmos, proste wyjaśnienia i przestrzeń do odkrywania."/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"/>
+  <title>Ultimate Universe Guidebook</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml"/>
+  <link rel="preload" href="./fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin/>
+  <link rel="stylesheet" href="./theme.css"/>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.8 2.4-2.5.5-1.6 2.8 1.7 2v2.6l-1.7 2 1.6 2.8 2.5.5L9 21h6l.8-2.4 2.5-.5 1.6-2.8-1.7-2v-2.6l1.7-2-1.6-2.8-2.5-.5L15 3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4Zm5 5 5 6m-5 0 5-6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="16" rx="3.5" ry="3"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4H4v16h5m5-14 6 6-6 6M8 12h12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19c-.6 1 .1 2 1 2h14c.9 0 1.6-1 1-2L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </defs></svg>
+  <canvas id="space-background" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button settings-open" aria-label="Otwórz ustawienia" aria-haspopup="dialog"><svg><use href="#i-settings"/></svg></button>
+    </header>
+    <main id="main">
+      <section id="home" class="home-view" aria-labelledby="app-title">
+        <div class="start-menu">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="universe-emblem" viewBox="0 0 160 160" fill="none">
+              <defs>
+                <radialGradient id="emblem-aura"><stop stop-color="#7657c4" stop-opacity=".24"/><stop offset="1" stop-color="#7657c4" stop-opacity="0"/></radialGradient>
+                <linearGradient id="emblem-planet" x1="50" y1="45" x2="108" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#b7a4ef"/><stop offset=".42" stop-color="#7263b5"/><stop offset="1" stop-color="#342c65"/></linearGradient>
+                <linearGradient id="emblem-ring" x1="17" y1="111" x2="144" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#7774ca"/><stop offset=".5" stop-color="#d2bbf5"/><stop offset="1" stop-color="#edb98d"/></linearGradient>
+                <clipPath id="emblem-clip"><circle cx="80" cy="80" r="34"/></clipPath>
+              </defs>
+              <circle cx="80" cy="80" r="77" fill="url(#emblem-aura)"/>
+              <circle cx="80" cy="80" r="57" stroke="#9c8ac4" stroke-width=".65" stroke-opacity=".2"/>
+              <ellipse cx="80" cy="80" rx="68" ry="22" transform="rotate(-28 80 80)" stroke="#b1a1d6" stroke-width="1.7" stroke-opacity=".6"/>
+              <g class="logo-planet">
+                <circle cx="80" cy="80" r="34" fill="url(#emblem-planet)"/>
+                <g clip-path="url(#emblem-clip)"><path d="M91 42c-21 25-16 58 13 77h23V41Z" fill="#292044" opacity=".55"/><path d="M41 66c21 6 40 2 61-8M41 80c24 6 44 1 61-7M47 94c24 3 35-1 48-5" stroke="#d0c0fa" stroke-width="4" stroke-opacity=".16"/></g>
+                <path d="M52 65a31 31 0 0 1 26-16" stroke="#ede3ff" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <path d="M20 106c-15 24 31 17 70-4s68-45 52-49" stroke="url(#emblem-ring)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M24 113c14 3 35-3 55-12" stroke="#d9c9f8" stroke-width="1" stroke-opacity=".55"/>
+              <g class="logo-satellite"><circle cx="137" cy="80" r="3" fill="#b9ceee"/><circle cx="137" cy="80" r="6" fill="#9fbce5" fill-opacity=".1"/></g>
+              <path class="logo-spark" d="m117 30 2.4 6.6L126 39l-6.6 2.4L117 48l-2.4-6.6L108 39l6.6-2.4Z" fill="#e9bd94"/>
+              <circle cx="31" cy="47" r="1.7" fill="#b4a2d4"/><circle cx="107" cy="131" r="1.4" fill="#9aaacb"/>
+            </svg>
+          </div>
+          <h1 id="app-title" aria-label="Ultimate Universe Guidebook"><span class="title-ultimate">Ultimate</span><span class="title-universe">Universe</span><span class="title-guidebook">Guidebook</span></h1>
+          <div class="menu-actions"><button id="start-button" class="button primary"><span class="button-glyph" aria-hidden="true"><svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.5c0-.8.9-1.3 1.6-.9l9.1 6.5c.6.4.6 1.3 0 1.8l-9.1 6.5c-.7.4-1.6-.1-1.6-.9Z"/></svg></span><span>Start</span></button><button class="button quiet exit-open"><span class="button-glyph" aria-hidden="true"><svg><use href="#i-exit"/></svg></span><span>Wyjście</span></button></div>
+        </div>
+      </section>
+      <section id="explore" class="explore-view" hidden aria-labelledby="explore-title">
+        <button class="text-button home-back">Powrót do ekranu głównego</button><div class="eyebrow">PODRÓŻ W NIEZNANE</div><h2 id="explore-title">Kosmos jest bliżej,<br/><em>niż myślisz.</em></h2><p class="intro">Tu powstaje Twój przewodnik po wszechświecie. To trzy kierunki, które będziemy wspólnie odkrywać.</p>
+        <div class="chapter-list">
+          <article><span class="chapter-icon"><svg><use href="#i-book"/></svg></span><div><h3>Zrozumieć kosmos</h3><p>Trudne pojęcia wyjaśnione prostym językiem.</p></div><span class="soon-label">W przygotowaniu</span></article>
+          <article><span class="chapter-icon"><svg><use href="#i-time"/></svg></span><div><h3>Historie wszechświata</h3><p>Opowieści o tym, jak powstaje i zmienia się kosmos.</p></div><span class="soon-label">W przygotowaniu</span></article>
+          <article><span class="chapter-icon"><svg><use href="#i-lab"/></svg></span><div><h3>Twoje laboratorium</h3><p>Kalkulatory i symulacje, które pozwolą zobaczyć więcej.</p></div><span class="soon-label">W przygotowaniu</span></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-header"><h2 id="settings-title">Ustawienia</h2><button class="icon-button dialog-close" aria-label="Zamknij ustawienia"><svg><use href="#i-close"/></svg></button></header>
+    <div class="settings-content compact-settings">
+      <div class="setting-row"><label for="music-toggle">Muzyka w tle</label><button id="music-toggle" class="switch" role="switch" aria-checked="true" aria-label="Muzyka w tle"><span></span></button></div>
+      <div class="range-row"><label for="effects-volume">Głośność dźwięków</label><output id="effects-value" for="effects-volume">40%</output><input id="effects-volume" type="range" min="0" max="100" value="40"/></div>
+      <div class="range-row"><label for="text-size">Rozmiar tekstu</label><output id="text-value" for="text-size">100%</output><input id="text-size" type="range" min="100" max="125" value="100" step="5"/></div>
+      <div class="setting-row"><label for="motion-toggle">Ogranicz animacje</label><button id="motion-toggle" class="switch" role="switch" aria-checked="false" aria-label="Ogranicz animacje"><span></span></button></div>
+      <div class="setting-row"><label for="contrast-toggle">Większy kontrast</label><button id="contrast-toggle" class="switch" role="switch" aria-checked="false" aria-label="Większy kontrast"><span></span></button></div>
+    </div>
+    <footer class="settings-footer"><button class="button primary dialog-close">Gotowe</button></footer>
+  </dialog>
+  <dialog id="exit-dialog" class="small-dialog" aria-labelledby="exit-title"><div class="dialog-symbol"><svg><use href="#i-exit"/></svg></div><h2 id="exit-title">Do zobaczenia<br/><em>wśród gwiazd.</em></h2><p>Czy chcesz zamknąć aplikację?</p><div class="confirm-actions"><button id="exit-confirm" class="button primary">Wyjdź</button><button class="button secondary" data-close="exit-dialog">Zostań jeszcze</button></div></dialog>
+  <section id="closed-view" class="closed-view" hidden aria-labelledby="closed-title"><img src="./logo.svg" alt="" width="72" height="72"/><h2 id="closed-title">Kosmos poczeka.</h2><p>Możesz teraz zamknąć tę kartę.</p><button id="reopen-button" class="button primary">Wróć do aplikacji</button></section>
+</body>
+</html>

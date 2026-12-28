@@ -1,0 +1,3 @@
+Background track: Frozen Star
+Source: Frozen Star.mp3 supplied by the user for this application.
+The bundled MP3 is an unchanged copy of the supplied file.

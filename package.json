@@ -1,0 +1,12 @@
+{
+  "name": "ultimate-universe-guidebook",
+  "version": "0.1.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node --check app/src/main/assets/app.mjs && node --check app/src/main/assets/audio.mjs && node --check app/src/main/assets/space.mjs && node --check tools/serve.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.56.1" }
+}

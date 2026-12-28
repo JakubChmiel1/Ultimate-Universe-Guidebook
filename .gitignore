@@ -1,0 +1,13 @@
+.tools/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+node_modules/
+dist/
+preview/
+test-results/
+playwright-report/
+*.jks
+*.keystore
+.env*
