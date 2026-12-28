@@ -21,5 +21,7 @@ $taskMetadata=Get-Content 'app/build/outputs/apk/debug/output-metadata.json' -Ra
 $taskVersion=$taskMetadata.elements[0].versionName
 Copy-Item -LiteralPath 'app/build/outputs/apk/debug/app-debug.apk' -Destination "dist/Ultimate-Universe-Guidebook-$taskVersion-debug.apk" -Force
 Copy-Item -LiteralPath 'app/build/outputs/apk/debug/app-debug.apk' -Destination 'dist/Ultimate-Universe-Guidebook-latest.apk' -Force
+New-Item -ItemType Directory -Force -Path 'apk' | Out-Null
+Copy-Item -LiteralPath 'app/build/outputs/apk/debug/app-debug.apk' -Destination 'apk/Ultimate-Universe-Guidebook.apk' -Force
 if ($Bundle) { Copy-Item -LiteralPath 'app/build/outputs/bundle/release/app-release.aab' -Destination "dist/Ultimate-Universe-Guidebook-$taskVersion-unsigned.aab" -Force }
 Write-Output 'APK: dist/Ultimate-Universe-Guidebook-latest.apk'
