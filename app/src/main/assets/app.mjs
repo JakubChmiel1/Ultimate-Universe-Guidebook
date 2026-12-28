@@ -1,5 +1,7 @@
 import { Atmosphere } from './audio.mjs';
 import { SpaceBackdrop } from './space.mjs';
+import { ChapterBrowser } from './chapters.mjs';
+import { FirstChapter } from './history.mjs';
 
 const $ = selector => document.querySelector(selector);
 const key = 'ultimate-universe-preferences-v1';
@@ -16,6 +18,9 @@ let scene = 'home', viewTransition, navigationRevision = 0;
 const invokers = new WeakMap();
 const space = new SpaceBackdrop($('#space-background'));
 const atmosphere = new Atmosphere(preferences);
+const chapters = new ChapterBrowser(() => preferences.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
+let pendingSection = null;
+const lesson = new FirstChapter({ openDialog, closeDialog, back: () => setScene('explore'), reducedMotion: () => preferences.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches });
 
 function save() { try { localStorage.setItem(key, JSON.stringify(preferences)); } catch { /* Session preferences still work. */ } }
 function apply() {
@@ -28,10 +33,15 @@ function apply() {
     $(`#${id}`).setAttribute('aria-valuetext', `${preferences[field]} procent`);
   }
   atmosphere.sync();
+  chapters.refresh();
+  lesson.refresh();
 }
 function openDialog(id) {
   const dialog = $(`#${id}`); if (dialog.open) return;
+  lesson.pauseVisuals();
   invokers.set(dialog, document.activeElement); dialog.showModal(); document.body.style.overflow = 'hidden';
+  if (id === 'navigation-dialog') $('#navigation-open').setAttribute('aria-expanded', 'true');
+  if (id === 'history-navigation') $('#history-menu').setAttribute('aria-expanded', 'true');
 }
 function closeDialog(dialog) {
   if (!dialog.open || dialog.classList.contains('closing')) return;
@@ -39,19 +49,25 @@ function closeDialog(dialog) {
   if (reduced) { dialog.close(); return; }
   dialog.classList.add('closing');
   const current = getComputedStyle(dialog);
-  const animation = dialog.animate([{ opacity: current.opacity, transform: current.transform }, { opacity: 0, transform: 'translateY(8px) scale(.99)' }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)' });
+  const animation = dialog.animate([{ opacity: current.opacity, transform: current.transform }, { opacity: 0, transform: dialog.classList.contains('navigation-dialog') ? 'translateX(-100%)' : 'translateY(8px) scale(.99)' }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)' });
   animation.finished.catch(() => {}).then(() => { dialog.classList.remove('closing'); dialog.close(); });
 }
 function setScene(value) {
   const revision = ++navigationRevision;
+  const previous = scene;
   scene = value;
   viewTransition?.skipTransition();
   const update = () => {
     if (revision !== navigationRevision) return;
-    $('#home').hidden = value !== 'home'; $('#explore').hidden = value !== 'explore';
+    $('#home').hidden = value !== 'home'; $('#explore').hidden = value !== 'explore'; $('#lesson').hidden = value !== 'lesson';
+    document.body.classList.toggle('exploring', value !== 'home');
+    if (value === 'explore') { if (previous !== 'lesson') chapters.reset(); else chapters.refresh(); }
+    if (value === 'lesson') lesson.enter(); else lesson.leave();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const heading = $(value === 'home' ? '#app-title' : '#explore-title'); heading.tabIndex = -1; heading.focus({ preventScroll: true });
-    if (!document.startViewTransition && !preferences.reduceMotion) $(value === 'home' ? '#home' : '#explore').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+    const heading = $(value === 'home' ? '#app-title' : value === 'lesson' ? '#history-title' : previous === 'lesson' ? '#historia-wszechswiata' : '#explore-title');
+    if (!heading.matches('[role="button"]')) heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    if (!document.startViewTransition && !preferences.reduceMotion) $(`#${value}`).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
   };
   if (document.startViewTransition && !preferences.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     viewTransition = document.startViewTransition(update); viewTransition.finished.catch(() => {});
@@ -60,7 +76,16 @@ function setScene(value) {
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(dialog); });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(dialog); } });
-  dialog.addEventListener('close', () => { if (!document.querySelector('dialog[open]')) document.body.style.overflow = ''; invokers.get(dialog)?.focus(); });
+  dialog.addEventListener('close', () => {
+    if (!document.querySelector('dialog[open]')) document.body.style.overflow = '';
+    if (lesson.onDialogClose(dialog)) return;
+    if (dialog.id === 'navigation-dialog') {
+      $('#navigation-open').setAttribute('aria-expanded', 'false');
+      if (pendingSection) { const id = pendingSection; pendingSection = null; chapters.goTo(id); return; }
+    }
+    const invoker = invokers.get(dialog);
+    if (invoker?.getClientRects().length) invoker.focus({ preventScroll: true });
+  });
 }
 document.querySelectorAll('.settings-open').forEach(button => button.addEventListener('click', () => openDialog('settings-dialog')));
 document.querySelectorAll('.dialog-close').forEach(button => button.addEventListener('click', () => closeDialog($('#settings-dialog'))));
@@ -68,6 +93,16 @@ document.querySelectorAll('[data-close]').forEach(button => button.addEventListe
 document.querySelectorAll('.exit-open').forEach(button => button.addEventListener('click', () => openDialog('exit-dialog')));
 $('#start-button').addEventListener('click', () => setScene('explore'));
 $('.home-back').addEventListener('click', () => setScene('home'));
+const historyCard = $('#historia-wszechswiata');
+historyCard.setAttribute('role', 'button'); historyCard.tabIndex = 0;
+historyCard.removeAttribute('aria-labelledby');
+historyCard.setAttribute('aria-label', 'Otwórz rozdział 1: Historia wszechświata');
+historyCard.addEventListener('click', () => setScene('lesson'));
+historyCard.addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key)) { event.preventDefault(); setScene('lesson'); } });
+$('#navigation-open').addEventListener('click', () => openDialog('navigation-dialog'));
+document.querySelectorAll('[data-section]').forEach(button => button.addEventListener('click', () => {
+  pendingSection = button.dataset.section; closeDialog($('#navigation-dialog'));
+}));
 
 for (const [id, field] of [['music-toggle', 'music'], ['motion-toggle', 'reduceMotion'], ['contrast-toggle', 'contrast']]) {
   $(`#${id}`).addEventListener('click', () => { preferences[field] = !preferences[field]; save(); apply(); });
@@ -85,13 +120,13 @@ $('#reopen-button').addEventListener('click', () => { atmosphere.closed = false;
 document.addEventListener('pointerdown', event => { if (!event.target.closest('#music-toggle')) atmosphere.activate(); }, { passive: true });
 document.addEventListener('keydown', () => atmosphere.activate());
 document.addEventListener('click', event => { if (event.target.closest('button')) { atmosphere.activate(); atmosphere.click(); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) atmosphere.pause(); else atmosphere.resume(); space.setActive(!document.hidden); });
-window.addEventListener('pagehide', () => { atmosphere.pause(); space.setActive(false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { atmosphere.pause(); lesson.pauseVisuals(); } else { atmosphere.resume(); lesson.refresh(); } space.setActive(!document.hidden); });
+window.addEventListener('pagehide', () => { atmosphere.pause(); space.setActive(false); lesson.pauseVisuals(); });
 window.universeGuide = {
-  pause() { atmosphere.pause(); space.setActive(false); }, resume() { atmosphere.resume(); space.setActive(true); },
+  pause() { atmosphere.pause(); space.setActive(false); lesson.pauseVisuals(); }, resume() { atmosphere.resume(); space.setActive(true); lesson.refresh(); },
   back() {
     const dialogs = [...document.querySelectorAll('dialog[open]')];
-    if (dialogs.length) closeDialog(dialogs.at(-1)); else if (scene !== 'home') setScene('home'); else openDialog('exit-dialog');
+    if (dialogs.length) closeDialog(dialogs.at(-1)); else if (scene === 'lesson') setScene('explore'); else if (scene !== 'home') setScene('home'); else openDialog('exit-dialog');
     return true;
   }
 };

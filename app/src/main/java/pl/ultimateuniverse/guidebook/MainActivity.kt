@@ -1,6 +1,8 @@
 package pl.ultimateuniverse.guidebook
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.JavascriptInterface
@@ -11,6 +13,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -46,7 +49,20 @@ class MainActivity : ComponentActivity() {
             isHorizontalScrollBarEnabled = false
             addJavascriptInterface(ExitBridge(), "UniverseHost")
             webViewClient = object : WebViewClient() {
-                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = request.url.host != "appassets.androidplatform.net"
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val uri = request.url
+                    if (uri.scheme == "https" && uri.host == "appassets.androidplatform.net") return false
+                    val host = uri.host.orEmpty().lowercase()
+                    val referenceHost = host.endsWith(".wikipedia.org") || host == "wikipedia.org" ||
+                        host.endsWith(".nasa.gov") || host.endsWith(".esa.int") || host == "home.cern" || host == "arxiv.org"
+                    if (request.isForMainFrame && uri.scheme == "https" && referenceHost) {
+                        try { startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)) }
+                        catch (_: ActivityNotFoundException) {
+                            Toast.makeText(this@MainActivity, "Brak przeglądarki do otwarcia odnośnika.", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    return true
+                }
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                     if (request.url.scheme == "https" && request.url.host == "appassets.androidplatform.net") {
                         return loader.shouldInterceptRequest(request.url)?.apply {
