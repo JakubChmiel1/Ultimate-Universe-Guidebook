@@ -1,3 +1,5 @@
+import {explanationPanels,installExplanations} from './stellar-explanation-ui.mjs';
+import {topicExplanations} from './stellar-explanations.mjs';
 import { guideChapters } from './guide-chapters.mjs';
 import { ComicAnimator } from './history-visuals.mjs';
 import { HistoryQuiz, readBest, saveBest } from './history-quiz.mjs';
@@ -6,6 +8,9 @@ import { HistoryGlossary } from './history-glossary.mjs';
 import { InlineAnimations } from './history-animations.mjs';
 import { stages } from './history-stages.mjs';
 import { CosmicCalendar, calendarMarkup } from './cosmic-calendar.mjs';
+import { StellarLabs, stellarMarkup } from './stellar-labs.mjs';
+import { stellarPaths } from './stellar-paths.mjs';
+import { StellarPathPlayer, pathPlayerMarkup, pathOutlineMarkup } from './stellar-path-player.mjs';
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -17,24 +22,28 @@ export class GuideLesson {
   constructor({openDialog,closeDialog,back,reducedMotion}) {
     this.openDialog=openDialog;this.closeDialog=closeDialog;this.back=back;this.reducedMotion=reducedMotion;
     this.scroller=$('#history-scroll');this.pendingTarget=null;this.quiz=null;
-    this.chapter=guideChapters.history;this.sessions=new Map();
-    this.renderLesson();
+    this.chapter=guideChapters.history;this.sessions=new Map();this.activePath=null;
+    installExplanations();this.renderLesson();
     this.calendar=this.chapter.id==='history'?new CosmicCalendar($('#epoch-kalendarz'),{openDialog:this.openDialog,closeDialog:this.closeDialog}):null;
     this.animator=new ComicAnimator($('#comic-canvas'),reducedMotion);
-    this.figures=new InlineAnimations(this.scroller,reducedMotion);
+    this.figures=new InlineAnimations(this.scroller,reducedMotion,()=>this.labs?.pause());
+    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):null;
     this.glossary=new HistoryGlossary({openDialog,pause:()=>this.pauseVisuals()});
     this.resize=new ResizeObserver(()=>this.refresh());
     this.resize.observe(this.scroller);
     this.resize.observe($('#history-content'));
-    this.resize.observe($('#comic-canvas'));
+    this.resize.observe($('#comic-canvas'));this.resize.observe($('#stellar-path-body'));this.resize.observe($('#stellar-path-scroll'));
+    $('#stellar-path-body').addEventListener('click',event=>{if(event.target.closest('[data-stellar-return]'))this.closePath();});
     document.fonts.ready.then(()=>this.refresh());
-    $('#history-back').addEventListener('click',()=>this.back());
-    $('#history-menu').addEventListener('click',()=>this.openDialog('history-navigation'));
+    $('#history-back').addEventListener('click',()=>{if(!this.closePath())this.back();});
+    $('#history-menu').addEventListener('click',()=>this.openDialog(this.activePath?'stellar-path-navigation':'history-navigation'));
+    $('#stellar-path-navigation').addEventListener('click',event=>{const target=event.target.closest('[data-route-go]');if(!target)return;this.pendingPathTarget=Number(target.dataset.routeGo);this.closeDialog($('#stellar-path-navigation'));});
     $('#history-navigation').addEventListener('click',event=>{
       const button=event.target.closest('[data-epoch]');if(!button)return;
       this.pendingTarget=button.dataset.epoch;this.closeDialog($('#history-navigation'));
     });
     $('#history-content').addEventListener('click',event=>{
+      const path=event.target.closest('[data-open-path]');if(path)this.openPath(path.dataset.openPath);
       const story=event.target.closest('[data-story]');if(story)this.openStory(story.dataset.story);
       if(event.target.closest('#quiz-start'))this.openQuiz();
     });
@@ -72,6 +81,8 @@ export class GuideLesson {
       <button class="glossary-open" data-glossary-open>Słownik pojęć <span aria-hidden="true">↗</span></button>
       <div class="epoch-list">${topics.map(topic=>`<section class="epoch" id="epoch-${topic.id}" aria-labelledby="epoch-title-${topic.id}"><div class="epoch-time"><span aria-hidden="true"></span>${topic.date}</div><h3 id="epoch-title-${topic.id}" tabindex="-1">${explainWords(topic.title)}</h3><p>${explainWords(topic.text[0])}</p>${scienceFigure(topic)}<p>${explainWords(topic.text[1])}</p><aside class="takeaway"><span>ZAPAMIĘTAJ</span><p>${explainWords(topic.takeaway)}</p></aside>
         <div class="topic-panels">${topic.details.map(([title,text])=>`<details class="topic-panel"><summary>${title}<span aria-hidden="true">+</span></summary><div>${title.startsWith('Quasi')?'<span class="hypothesis-label">HIPOTEZA</span>':''}<p>${explainWords(text)}</p>${title.startsWith('Quasi')?wiki('Quasistar','Quasi-gwiazdy w Wikipedii'):''}</div></details>`).join('')}</div>
+        ${this.chapter.id==='stars'?explanationPanels(topicExplanations[topic.id],{expanded:['neutronowe','biale','wnetrze'].includes(topic.id)}):''}
+        ${topic.lab?stellarMarkup(topic.lab):''}
         ${(topic.explorations||[]).map(extra=>`<div class="topic-exploration" id="explore-${extra.id}"><h4>${explainWords(extra.title)}</h4><p>${explainWords(extra.text[0])}</p>${scienceFigure(extra)}<p>${explainWords(extra.text[1])}</p>${extra.details.map(([title,text])=>`<details class="topic-panel"><summary>${title}<span aria-hidden="true">+</span></summary><div><p>${explainWords(text)}</p></div></details>`).join('')}<div class="epoch-references">${wiki(extra.wiki)}${link(sources[extra.source][1],sources[extra.source][0],'source-link')}</div></div>`).join('')}
         <div class="epoch-references">${wiki(topic.wiki)}${link(sources[topic.source][1],sources[topic.source][0],'source-link')}</div></section>${topic.story?storyCard(topic.story):''}`).join('')}</div>${this.chapter.id==='history'?calendarMarkup():''}
       <section id="history-test-panel" class="knowledge-panel" aria-labelledby="test-panel-title"><span class="eyebrow">TWOJA KOLEJ</span><h3 id="test-panel-title" tabindex="-1">Ile z tej podróży<br/>zostaje z Tobą?</h3><div class="best-score"><span>Twój najlepszy wynik</span><output id="history-best">Jeszcze bez próby</output></div><button id="quiz-start" class="button primary">Sprawdź swoją wiedzę</button><small id="score-storage-note" hidden></small></section>
@@ -84,25 +95,42 @@ export class GuideLesson {
   }
   selectChapter(id){
     if(!guideChapters[id]||id===this.chapter.id)return;
-    this.pauseVisuals();this.figures.destroy();this.sessions.set(this.chapter.id,this.quiz);
+    this.closePath();this.pauseVisuals();this.figures.destroy();this.labs?.destroy();this.sessions.set(this.chapter.id,this.quiz);
     this.chapter=guideChapters[id];this.quiz=this.sessions.get(id)||null;this.pendingTarget=null;
-    this.renderLesson();this.figures=new InlineAnimations(this.scroller,this.reducedMotion);
+    this.renderLesson();this.figures=new InlineAnimations(this.scroller,this.reducedMotion,()=>this.labs?.pause());
+    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):null;
     this.calendar=this.chapter.id==='history'?new CosmicCalendar($('#epoch-kalendarz'),{openDialog:this.openDialog,closeDialog:this.closeDialog}):null;
     $('#lesson').dataset.chapter=id;
   }
   enter(){this.scroller.scrollTop=0;this.updateBest();this.refresh();}
-  leave(){this.pauseVisuals();}
-  pauseVisuals(){this.animator.stop();this.figures.pauseAll();}
+  leave(){this.pauseVisuals();this.closePath();}
+  pauseVisuals(){this.labs?.pause();this.animator.stop();this.figures.pauseAll();this.pathPlayer?.pause();}
   refresh(){
     if(this.refreshFrame)return;
     this.refreshFrame=requestAnimationFrame(()=>{
       this.refreshFrame=0;
       if(!$('#lesson').hidden)this.figures.redraw();
       if(!$('#lesson').hidden)this.calendar?.draw();
+      if(!$('#lesson').hidden)this.labs?.redraw();
+      if(this.activePath&&!$('#lesson').hidden)this.pathPlayer?.redraw();
       if($('#comic-dialog').open){if(this.reducedMotion())this.animator.settle();else this.animator.draw();}
     });
   }
+  openPath(id){
+    const path=stellarPaths.find(path=>path.id===id);if(!path)return;
+    this.pauseVisuals();this.pathInvoker=document.activeElement;this.activePath=path;
+    this.pathPlayer?.destroy();$('#history-scroll').hidden=true;$('#stellar-path-view').hidden=false;
+    $('#stellar-path-body').innerHTML=pathPlayerMarkup(path);$('#stellar-path-outline').innerHTML=pathOutlineMarkup(path);
+    $('#stellar-path-scroll').scrollTop=0;this.pathPlayer=new StellarPathPlayer($('#stellar-path-body'),path,this.reducedMotion);
+    $('#history-back').setAttribute('aria-label','Powrót do ścieżek ewolucji');$('#history-menu').setAttribute('aria-label','Etapy ścieżki');$('#history-menu').setAttribute('aria-controls','stellar-path-navigation');$('#lesson').setAttribute('aria-labelledby','path-title');$('#path-title').focus({preventScroll:true});
+  }
+  closePath(){
+    if(!this.activePath)return false;this.pathPlayer?.destroy();this.pathPlayer=null;this.activePath=null;
+    $('#stellar-path-view').hidden=true;$('#history-scroll').hidden=false;$('#history-back').setAttribute('aria-label','Powrót do rozdziałów');$('#history-menu').setAttribute('aria-label',this.chapter.menuLabel);$('#history-menu').setAttribute('aria-controls','history-navigation');$('#lesson').setAttribute('aria-labelledby','history-title');
+    this.pathInvoker?.focus({preventScroll:true});this.refresh();return true;
+  }
   onDialogClose(dialog){
+    if(dialog.id==='stellar-path-navigation'){$('#history-menu').setAttribute('aria-expanded','false');if(this.pendingPathTarget!==undefined){const index=this.pendingPathTarget;this.pendingPathTarget=undefined;this.pathPlayer?.goTo(index);return true;}}
     if(dialog.id==='calendar-picker')$('#calendar-event')?.setAttribute('aria-expanded','false');
     if(dialog.id==='comic-dialog')this.animator.stop();
     if(dialog.id==='history-navigation')$('#history-menu').setAttribute('aria-expanded','false');

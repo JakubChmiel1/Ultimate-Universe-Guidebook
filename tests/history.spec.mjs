@@ -173,11 +173,6 @@ test('definitions explain their own terms, support history and work over a comic
 test('inline illustrations animate, pause, replay and offer discrete steps with reduced motion',async({page})=>{
   test.setTimeout(45000);
   await enter(page);
-  // The new screen exists before its view-transition overlay stops receiving input.
-  await page.evaluate(async()=>{
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    await Promise.all(document.getAnimations().filter(animation=>animation.effect?.pseudoElement?.startsWith('::view-transition')).map(animation=>animation.finished.catch(()=>{})));
-  });
   const figure=page.locator('#epoch-poczatek > .science-figure');
   const play=figure.locator('[data-play-figure]');
   const value=()=>figure.locator('progress').evaluate(el=>el.value);

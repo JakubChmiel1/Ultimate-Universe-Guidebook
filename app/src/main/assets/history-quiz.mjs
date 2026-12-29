@@ -24,8 +24,9 @@ const key='universe-history-best-v1';
 export function readBest(storage,recordKey=key,total=questions.length){
   try{
     const record=JSON.parse((storage??globalThis.localStorage).getItem(recordKey));
-    // Keep records from the original 32-question chapters after expanding the bank.
-    return (record?.total===total||record?.total===32&&total>32)&&Number.isInteger(record.correct)&&record.correct>=0&&record.correct<=record.total?record:null;
+    // Keep supported previous records when questions are added or removed.
+    const legacyTotals=recordKey==='universe-stars-best-v1'?[72,80,83]:[32];
+    return (record?.total===total||legacyTotals.includes(record?.total))&&Number.isInteger(record.correct)&&record.correct>=0&&record.correct<=record.total?record:null;
   }catch{return null;}
 }
 export function saveBest(correct,storage,recordKey=key,total=questions.length){

@@ -1,5 +1,6 @@
 import { paintStructure } from './structure-visuals.mjs';
 import { paintCosmic } from './cosmic-visuals.mjs';
+import { paintStellar } from './stellar-visuals.mjs';
 // Original procedural illustrations, shared by the lesson and its comic panels.
 // Positions, colours, sizes and timing are illustrative, not physical simulations.
 const tau = Math.PI * 2;
@@ -19,7 +20,7 @@ function makeCmbMap(){
   return map;
 }
 
-export function paintScene(canvas, mode, progress = 1) {
+export function paintScene(canvas, mode, progress = 1, options = {}) {
   const width = canvas.clientWidth;
   if (!width) return;
   const height = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
@@ -43,6 +44,7 @@ export function paintScene(canvas, mode, progress = 1) {
   };
   for(let i=0;i<42;i++) dot(random(i)*400,random(i+100)*240,.3+random(i+200)*.6,'#cac0de',.12+random(i+300)*.3);
   const t = Math.max(0,Math.min(1,progress));
+  if(mode.startsWith('stellar-')){paintStellar(c,mode,t,{dot,ring,line,glow},options);return;}
   if(mode.startsWith('cosmic-')){paintCosmic(c,mode,t,{dot,ring,line,glow});return;}
   if(mode.startsWith('structure-')){paintStructure(c,mode,t,{dot,ring,line,glow});return;}
   if (mode === 'expansion') {
@@ -165,18 +167,21 @@ export function paintScene(canvas, mode, progress = 1) {
 
 export class ComicAnimator {
   constructor(canvas, reduced, onUpdate=()=>{}) { this.canvas=canvas;this.reduced=reduced;this.onUpdate=onUpdate;this.mode='expansion';this.progress=1;this.frame=0; }
-  play(mode,{duration=3800,from=0}={}) {
-    this.stop();this.mode=mode;this.progress=this.reduced()?1:from;
+  play(mode,{duration=3800,from=0,artOptions={}}={}) {
+    this.stop();this.mode=mode;this.artOptions=artOptions;this.progress=this.reduced()?1:from;
     if(this.reduced()){this.draw();return;}
+    this.draw();
     const start=performance.now();
     const tick=now=>{
-      this.progress=from+(1-from)*Math.min(1,(now-start)/(duration*(1-from)));
+      // The first queued frame can carry a timestamp just before the click.
+      // A negative progress used to select phase -1 and stop the animation.
+      this.progress=from+(1-from)*Math.min(1,Math.max(0,now-start)/(duration*(1-from)));
       this.draw();
       if(this.progress<1&&!document.hidden)this.frame=requestAnimationFrame(tick);else this.frame=0;
     };
     this.frame=requestAnimationFrame(tick);
   }
-  draw() { paintScene(this.canvas,this.mode,this.progress);this.onUpdate(this.progress); }
+  draw() { paintScene(this.canvas,this.mode,this.progress,this.artOptions||{});this.onUpdate(this.progress); }
   stop() { cancelAnimationFrame(this.frame);this.frame=0; }
   settle() {this.stop();this.progress=1;this.draw();}
 }

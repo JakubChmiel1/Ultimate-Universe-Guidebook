@@ -41,7 +41,7 @@ function openDialog(id) {
   lesson.pauseVisuals();
   invokers.set(dialog, document.activeElement); dialog.showModal(); document.body.style.overflow = 'hidden';
   if (id === 'navigation-dialog') $('#navigation-open').setAttribute('aria-expanded', 'true');
-  if (id === 'history-navigation') $('#history-menu').setAttribute('aria-expanded', 'true');
+  if (id === 'history-navigation' || id === 'stellar-path-navigation') $('#history-menu').setAttribute('aria-expanded', 'true');
 }
 function closeDialog(dialog) {
   if (!dialog.open || dialog.classList.contains('closing')) return;
@@ -93,7 +93,7 @@ document.querySelectorAll('[data-close]').forEach(button => button.addEventListe
 document.querySelectorAll('.exit-open').forEach(button => button.addEventListener('click', () => openDialog('exit-dialog')));
 $('#start-button').addEventListener('click', () => setScene('explore'));
 $('.home-back').addEventListener('click', () => setScene('home'));
-for(const [id,cardId,label]of [['history','historia-wszechswiata','Otwórz rozdział 1: Historia wszechświata'],['structure','struktura-wszechswiata','Otwórz rozdział 2: Struktura wszechświata']]){
+for(const [id,cardId,label]of [['history','historia-wszechswiata','Otwórz rozdział 1: Historia wszechświata'],['structure','struktura-wszechswiata','Otwórz rozdział 2: Struktura wszechświata'],['stars','ewolucja-gwiazd','Otwórz rozdział 3: Ewolucja gwiazd']]){
   const card=$(`#${cardId}`);card.setAttribute('role','button');card.tabIndex=0;card.removeAttribute('aria-labelledby');card.setAttribute('aria-label',label);
   const open=()=>{lesson.selectChapter(id);setScene('lesson');};
   card.addEventListener('click',open);
@@ -126,7 +126,7 @@ window.universeGuide = {
   pause() { atmosphere.pause(); space.setActive(false); lesson.pauseVisuals(); }, resume() { atmosphere.resume(); space.setActive(true); lesson.refresh(); },
   back() {
     const dialogs = [...document.querySelectorAll('dialog[open]')];
-    if (dialogs.length) closeDialog(dialogs.at(-1)); else if (scene === 'lesson') setScene('explore'); else if (scene !== 'home') setScene('home'); else openDialog('exit-dialog');
+    if (dialogs.length) closeDialog(dialogs.at(-1)); else if (scene === 'lesson') { if (!lesson.closePath()) setScene('explore'); } else if (scene !== 'home') setScene('home'); else openDialog('exit-dialog');
     return true;
   }
 };

@@ -1,8 +1,10 @@
 import { structureStages } from './structure-stages.mjs';
 import { additionStages } from './chapter-additions.mjs';
+import { stellarStages } from './stellar-scenes.mjs';
 export const stages={
   ...structureStages,
   ...additionStages,
+  ...stellarStages,
   expansion:[['Rodzynki są blisko','Wyobraź sobie wycinek ciasta z rodzynkami. Ciasto oznacza przestrzeń, rodzynki — odległe galaktyki. To porównanie rozszerzania, a nie wygląd samego początku kosmosu.'],['Rośnie ciasto pomiędzy nimi','Rodzynki nie przemieszczają się samodzielnie przez ciasto i nie zwiększają rozmiarów. Oddalają się, bo rośnie to, co jest między nimi.'],['Odstępy są większe','Podobnie rosną odległości między dalekimi galaktykami. Wszechświat nie ma jednak znanej krawędzi wypieku ani piekarnika — tych cech porównania nie przenosimy do kosmosu.']],
   quarks:[['Bardzo gorąca mieszanina','Małe znaki przedstawiają kwarki i gluony: składniki późniejszych protonów i neutronów. Nie są jeszcze zamknięte w takich większych cząstkach.'],['Mieszanina się ochładza','Wraz ze spadkiem temperatury kwarki zostają związane w grupy. Zbliżające się kropki pokazują ten proces umownie, a nie rzeczywiste trajektorie.'],['Powstają większe składniki','Protony i neutrony są już związanymi układami. Później staną się składnikami jąder, czyli środków atomów. Gotowych atomów jeszcze nie ma.']],
   nuclei:[['Składniki poruszają się osobno','Dwa kolory oznaczają protony i neutrony. Małe niebieskawe kropki to elektrony. Tak odróżniamy składniki, a nie ich prawdziwe kolory.'],['Łączą się lekkie jądra','Niektóre protony i neutrony tworzą trwalsze grupy. Proces budowania takich jąder nazywamy nukleosyntezą.'],['Jądro to jeszcze nie atom','Elektrony pozostają osobno. Na neutralne atomy, w których elektrony są związane z jądrami, trzeba poczekać znacznie dłużej.']],

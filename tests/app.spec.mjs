@@ -12,7 +12,8 @@ test('mobile, tablet and landscape layouts remain usable with enlarged text', as
     await expect(page.getByRole('button')).toHaveCount(3);
     for (const name of ['Start', 'Wyjście', 'Otwórz ustawienia']) {
       const bounds = await page.getByRole('button', { name, exact: true }).boundingBox();
-      expect(bounds.height, `${width}x${height}: touch target ${name}`).toBeGreaterThanOrEqual(48);
+      // Browser transforms can serialize 48 px as 47.999984741 px.
+      expect(Math.round(bounds.height*1000)/1000, `${width}x${height}: touch target ${name}`).toBeGreaterThanOrEqual(48);
     }
     if (width <= 412 && height > width) {
       const start = await page.locator('#start-button').boundingBox();

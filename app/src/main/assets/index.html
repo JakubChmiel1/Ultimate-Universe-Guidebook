@@ -11,6 +11,7 @@
   <link rel="preload" href="./fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin/>
   <link rel="stylesheet" href="./theme.css"/>
   <link rel="stylesheet" href="./history.css"/>
+  <link rel="stylesheet" href="./stellar.css"/>
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -82,6 +83,7 @@
       </section>
       <section id="lesson" class="lesson-view" hidden aria-labelledby="history-title">
         <div class="explore-controls"><button id="history-back" class="icon-button" aria-label="Powrót do rozdziałów"><svg><use href="#i-arrow-left"/></svg></button><button id="history-menu" class="icon-button" aria-label="Epoki rozdziału" aria-haspopup="dialog" aria-controls="history-navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button></div>
+        <div id="stellar-path-view" class="stellar-path-view" hidden><div id="stellar-path-scroll" class="history-scroll" tabindex="0" role="region" aria-label="Ścieżka ewolucji"><div id="stellar-path-body"></div></div></div>
         <div id="history-scroll" class="history-scroll" tabindex="0" role="region" aria-label="Historia wszechświata"><div id="history-content"></div></div>
       </section>
     </main>
@@ -100,6 +102,7 @@
   </dialog>
   <dialog id="history-navigation" class="navigation-dialog" aria-labelledby="history-nav-title"><header class="dialog-header"><div><div class="eyebrow">ROZDZIAŁ 1</div><h2 id="history-nav-title">Wybierz epokę</h2></div><button class="icon-button" data-close="history-navigation" aria-label="Zamknij epoki"><svg><use href="#i-close"/></svg></button></header><nav id="history-outline" aria-label="Epoki i test"></nav></dialog>
   <dialog id="comic-dialog" class="learning-dialog comic-dialog" aria-labelledby="comic-title"><header class="dialog-header"><h2 id="comic-title">Animowana opowieść</h2><button class="icon-button" data-close="comic-dialog" aria-label="Zamknij komiks"><svg><use href="#i-close"/></svg></button></header><div class="comic-body"><div class="comic-meta"><span id="comic-count" aria-live="polite"></span><button id="comic-replay" class="text-button">Powtórz animację ↻</button></div><canvas id="comic-canvas" role="img" aria-describedby="comic-description"></canvas><div id="comic-steps" class="comic-steps" aria-hidden="true"></div><div class="comic-caption" aria-live="polite" aria-atomic="true"><span id="comic-date" class="eyebrow"></span><h3 id="comic-frame-title"></h3><p id="comic-description"></p></div><p class="diagram-note">Autorski schemat · rozmiary i upływ czasu są umowne.</p></div><footer class="comic-controls"><button id="comic-prev" class="button secondary">← Wstecz</button><button id="comic-next" class="button primary">Dalej →</button></footer></dialog>
+<dialog id="stellar-path-navigation" class="navigation-dialog" aria-labelledby="stellar-path-nav-title"><header class="dialog-header"><div><span class="eyebrow">ŚCIEŻKA EWOLUCJI</span><h2 id="stellar-path-nav-title">Etapy ścieżki</h2></div><button class="icon-button" data-close="stellar-path-navigation" aria-label="Zamknij etapy"><svg><use href="#i-close"/></svg></button></header><nav id="stellar-path-outline" aria-label="Spis etapów ścieżki"></nav></dialog>
   <dialog id="calendar-picker" class="learning-dialog calendar-picker" aria-labelledby="calendar-picker-title"><header class="dialog-header"><h2 id="calendar-picker-title">Wybierz wydarzenie</h2><button class="icon-button" data-close="calendar-picker" aria-label="Zamknij wybór okresu"><svg><use href="#i-close"/></svg></button></header><div id="calendar-options" class="calendar-options" role="group" aria-label="Wydarzenia w kolejności chronologicznej"></div></dialog>
   <dialog id="history-quiz" class="learning-dialog quiz-dialog" aria-labelledby="quiz-title"><header class="dialog-header"><div class="quiz-heading"><h2 id="quiz-title">Test · historia wszechświata</h2><button id="quiz-restart" class="quiz-restart"><span aria-hidden="true">↻</span>Zacznij od nowa</button></div><button class="icon-button" data-close="history-quiz" aria-label="Zamknij test"><svg><use href="#i-close"/></svg></button></header><div id="quiz-body"></div></dialog>
   <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
