@@ -29,8 +29,20 @@ try {
         await page.locator('#term-list [data-term="atom"]').click();
         await page.screenshot({path:'preview/history-terms.png'});
         await page.getByRole('button',{name:'Zamknij wyjaśnienie',exact:true}).click();
-        await page.locator('#epoch-poczatek [data-figure-step="2"]').click();
-        await page.locator('#epoch-poczatek .science-figure').screenshot({path:'preview/history-raisin-animation.png'});
+        await page.locator('#epoch-poczatek > .science-figure [data-figure-step="2"]').click();
+        await page.locator('#epoch-poczatek > .science-figure').screenshot({path:'preview/history-raisin-animation.png'});
+      }
+      await page.locator('#history-back').click();
+      await page.getByRole('button',{name:'Otwórz rozdział 2: Struktura wszechświata',exact:true}).click();
+      await page.screenshot({path:`preview/structure-${name}.png`});
+      if(name==='phone'){
+        for(const figure of await page.locator('.science-figure').all()){
+          await figure.locator('[data-figure-step="2"]').click();
+          const id=await figure.evaluate(el=>el.closest('.topic-exploration')?.id||el.closest('section').id);
+          await figure.locator('canvas').screenshot({path:`preview/structure-${id}.png`});
+        }
+        await page.locator('[data-story="address"]').click();await page.screenshot({path:'preview/structure-comic.png'});
+        await page.getByRole('button',{name:'Zamknij komiks',exact:true}).click();
       }
     }
     await context.close();

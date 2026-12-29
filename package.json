@@ -1,11 +1,11 @@
 {
   "name": "ultimate-universe-guidebook",
-  "version": "0.1.20",
+  "version": "0.1.23",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
-    "check": "node --check app/src/main/assets/app.mjs && node --check app/src/main/assets/audio.mjs && node --check app/src/main/assets/space.mjs && node --check app/src/main/assets/chapters.mjs && node --check app/src/main/assets/history.mjs && node --check app/src/main/assets/history-data.mjs && node --check app/src/main/assets/history-visuals.mjs && node --check app/src/main/assets/history-quiz.mjs && node --check app/src/main/assets/history-terms.mjs && node --check app/src/main/assets/history-glossary.mjs && node --check app/src/main/assets/history-stages.mjs && node --check app/src/main/assets/history-animations.mjs && node --check tools/serve.mjs",
+    "check": "node --check app/src/main/assets/app.mjs && node --check app/src/main/assets/audio.mjs && node --check app/src/main/assets/space.mjs && node --check app/src/main/assets/chapters.mjs && node --check app/src/main/assets/history.mjs && node --check app/src/main/assets/history-data.mjs && node --check app/src/main/assets/history-visuals.mjs && node --check app/src/main/assets/history-quiz.mjs && node --check app/src/main/assets/history-terms.mjs && node --check app/src/main/assets/history-glossary.mjs && node --check app/src/main/assets/history-stages.mjs && node --check app/src/main/assets/history-animations.mjs && node --check app/src/main/assets/guide-chapters.mjs && node --check app/src/main/assets/structure-data.mjs && node --check app/src/main/assets/structure-stages.mjs && node --check app/src/main/assets/structure-terms.mjs && node --check app/src/main/assets/structure-visuals.mjs && node --check app/src/main/assets/chapter-additions.mjs && node --check app/src/main/assets/cosmic-terms.mjs && node --check app/src/main/assets/cosmic-visuals.mjs && node --check app/src/main/assets/cosmic-calendar.mjs && node --check tools/serve.mjs",
     "test": "playwright test"
   },
   "devDependencies": { "@playwright/test": "1.56.1" }

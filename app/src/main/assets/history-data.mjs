@@ -1,4 +1,5 @@
 // Original Polish explanations; research and chronology: docs/chapter-1-sources.md.
+import { historyExplorations, historyExtraQuestions } from './chapter-additions.mjs';
 export const sources = [
   ['NASA · historia kosmosu', 'https://science.nasa.gov/universe/overview/'],
   ['CERN · plazma kwarkowo-gluonowa', 'https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma'],
@@ -7,7 +8,14 @@ export const sources = [
   ['NASA · pierwsze gwiazdy', 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-were-the-first-stars-like/'],
   ['NASA · pierwsze galaktyki', 'https://science.nasa.gov/mission/webb/early-universe/'],
   ['Badania · model quasi-gwiazdy', 'https://arxiv.org/abs/0711.4078'],
-  ['NASA · powstanie Układu Słonecznego', 'https://spaceplace.nasa.gov/solar-system-formation/en/']
+  ['NASA · powstanie Układu Słonecznego', 'https://spaceplace.nasa.gov/solar-system-formation/en/'],
+  ['NASA · tempo ekspansji', 'https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/'],
+  ['NASA · widmo i przesunięcie światła', 'https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/'],
+  ['Badania · ekspansja i kosmiczne horyzonty', 'https://arxiv.org/abs/astro-ph/0310808'],
+  ['NASA · wiek Ziemi', 'https://science.nasa.gov/earth/facts/'],
+  ['NASA · dawne życie na Ziemi', 'https://cneos.jpl.nasa.gov/about/life_on_earth.html'],
+  ['Smithsonian · Homo sapiens', 'https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens'],
+  ['Muzeum Historii Naturalnej · czas dinozaurów', 'https://www.nhm.ac.uk/discover/when-did-dinosaurs-live.html']
 ];
 export const topics = [
   {
@@ -92,6 +100,8 @@ export const topics = [
   }
 ];
 
+for(const topic of topics)topic.explorations=historyExplorations[topic.id]||[];
+
 export const stories = {
   early: { title:'Jak kosmos wypuścił światło', subtitle:'9 animowanych kadrów · od gorącej plazmy do CMB', frames:[
     ['Powiększa się przestrzeń','Pierwsze chwile','Ciasto rośnie między rodzynkami, a ich odstępy się zwiększają. Rodzynki oznaczają galaktyki, ciasto przestrzeń. To tylko porównanie: galaktyki nie istniały jeszcze w pierwszych chwilach.','expansion'],
@@ -120,6 +130,7 @@ export const stories = {
 // First option is correct in this authored bank; display order is shuffled per attempt.
 const q = (id, topic, prompt, correct, b, c, explanation) => ({ id, topic, prompt, answers:[correct,b,c], correct, explanation });
 export const questions = [
+  ...historyExtraQuestions,
   q('q01','poczatek','Co przede wszystkim opisuje model Wielkiego Wybuchu?','Gorącą, gęstą przeszłość i rozszerzanie kosmosu','Wybuch pierwszej gwiazdy w pustej przestrzeni','Zderzenie wszystkich obecnych galaktyk','Model opisuje ewolucję gorącego, gęstego kosmosu. Nie jest opowieścią o wybuchu gwiazdy.'),
   q('q02','poczatek','Gdzie znajduje się wskazany środek Wielkiego Wybuchu?','Model nie wskazuje takiego środka w przestrzeni','W centrum Drogi Mlecznej','Dokładnie w miejscu dzisiejszej Ziemi','Przestrzeń rozszerza się wszędzie w wielkiej skali; nie wyznaczamy miejsca eksplozji w już istniejącym pokoju.'),
   q('q03','poczatek','Czym jest inflacja kosmologiczna?','Proponowanym etapem bardzo szybkiej ekspansji','Potwierdzonym nagraniem chwili zero','Zwiększaniem rozmiarów planet','Inflacja jest modelem wczesnej ekspansji. Jej mechanizm nadal jest badany.'),

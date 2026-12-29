@@ -46,5 +46,6 @@ export class InlineAnimations {
   }
   pause(state){state.playing=false;state.animator.stop();this.update(state,state.animator.progress);}
   pauseAll(){this.items.forEach(state=>{if(state.playing)this.pause(state);});}
+  destroy(){this.pauseAll();this.visibility.disconnect();}
   redraw(){this.items.forEach(state=>{if(this.reduced()&&state.playing)this.pause(state);state.animator.draw();});}
 }

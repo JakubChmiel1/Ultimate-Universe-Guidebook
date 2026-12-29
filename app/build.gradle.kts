@@ -9,8 +9,8 @@ android {
         applicationId = "pl.ultimateuniverse.guidebook"
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.1.20"
+        versionCode = 24
+        versionName = "0.1.23"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }

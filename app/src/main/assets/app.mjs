@@ -1,7 +1,7 @@
 import { Atmosphere } from './audio.mjs';
 import { SpaceBackdrop } from './space.mjs';
 import { ChapterBrowser } from './chapters.mjs';
-import { FirstChapter } from './history.mjs';
+import { GuideLesson } from './history.mjs';
 
 const $ = selector => document.querySelector(selector);
 const key = 'ultimate-universe-preferences-v1';
@@ -20,7 +20,7 @@ const space = new SpaceBackdrop($('#space-background'));
 const atmosphere = new Atmosphere(preferences);
 const chapters = new ChapterBrowser(() => preferences.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
 let pendingSection = null;
-const lesson = new FirstChapter({ openDialog, closeDialog, back: () => setScene('explore'), reducedMotion: () => preferences.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches });
+const lesson = new GuideLesson({ openDialog, closeDialog, back: () => setScene('explore'), reducedMotion: () => preferences.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches });
 
 function save() { try { localStorage.setItem(key, JSON.stringify(preferences)); } catch { /* Session preferences still work. */ } }
 function apply() {
@@ -64,7 +64,7 @@ function setScene(value) {
     if (value === 'explore') { if (previous !== 'lesson') chapters.reset(); else chapters.refresh(); }
     if (value === 'lesson') lesson.enter(); else lesson.leave();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const heading = $(value === 'home' ? '#app-title' : value === 'lesson' ? '#history-title' : previous === 'lesson' ? '#historia-wszechswiata' : '#explore-title');
+    const heading = $(value === 'home' ? '#app-title' : value === 'lesson' ? '#history-title' : previous === 'lesson' ? `#${lesson.chapter.cardId}` : '#explore-title');
     if (!heading.matches('[role="button"]')) heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     if (!document.startViewTransition && !preferences.reduceMotion) $(`#${value}`).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -93,12 +93,12 @@ document.querySelectorAll('[data-close]').forEach(button => button.addEventListe
 document.querySelectorAll('.exit-open').forEach(button => button.addEventListener('click', () => openDialog('exit-dialog')));
 $('#start-button').addEventListener('click', () => setScene('explore'));
 $('.home-back').addEventListener('click', () => setScene('home'));
-const historyCard = $('#historia-wszechswiata');
-historyCard.setAttribute('role', 'button'); historyCard.tabIndex = 0;
-historyCard.removeAttribute('aria-labelledby');
-historyCard.setAttribute('aria-label', 'Otwórz rozdział 1: Historia wszechświata');
-historyCard.addEventListener('click', () => setScene('lesson'));
-historyCard.addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key)) { event.preventDefault(); setScene('lesson'); } });
+for(const [id,cardId,label]of [['history','historia-wszechswiata','Otwórz rozdział 1: Historia wszechświata'],['structure','struktura-wszechswiata','Otwórz rozdział 2: Struktura wszechświata']]){
+  const card=$(`#${cardId}`);card.setAttribute('role','button');card.tabIndex=0;card.removeAttribute('aria-labelledby');card.setAttribute('aria-label',label);
+  const open=()=>{lesson.selectChapter(id);setScene('lesson');};
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();open();}});
+}
 $('#navigation-open').addEventListener('click', () => openDialog('navigation-dialog'));
 document.querySelectorAll('[data-section]').forEach(button => button.addEventListener('click', () => {
   pendingSection = button.dataset.section; closeDialog($('#navigation-dialog'));

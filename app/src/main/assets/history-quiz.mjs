@@ -6,8 +6,8 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 export class HistoryQuiz {
-  constructor() {
-    this.questions=shuffle(questions).map(question=>({...question,answers:shuffle(question.answers)}));
+  constructor(bank=questions) {
+    this.questions=shuffle(bank).map(question=>({...question,answers:shuffle(question.answers)}));
     this.index=0;this.results=[];
   }
   get current(){return this.questions[this.index];}
@@ -21,16 +21,17 @@ export class HistoryQuiz {
   next(){if(this.answered)this.index++;}
 }
 const key='universe-history-best-v1';
-export function readBest(storage){
+export function readBest(storage,recordKey=key,total=questions.length){
   try{
-    const record=JSON.parse((storage??globalThis.localStorage).getItem(key));
-    return record?.total===questions.length&&Number.isInteger(record.correct)&&record.correct>=0&&record.correct<=questions.length?record:null;
+    const record=JSON.parse((storage??globalThis.localStorage).getItem(recordKey));
+    // Keep records from the original 32-question chapters after expanding the bank.
+    return (record?.total===total||record?.total===32&&total>32)&&Number.isInteger(record.correct)&&record.correct>=0&&record.correct<=record.total?record:null;
   }catch{return null;}
 }
-export function saveBest(correct,storage){
-  const old=readBest(storage);
-  const record=old&&old.correct>=correct?old:{correct,total:questions.length};
+export function saveBest(correct,storage,recordKey=key,total=questions.length){
+  const old=readBest(storage,recordKey,total);
+  const record=old&&(old.correct/old.total>correct/total||old.total===total&&old.correct===correct)?old:{correct,total};
   let saved=true;
-  try{(storage??globalThis.localStorage).setItem(key,JSON.stringify(record));}catch{saved=false;}
+  try{(storage??globalThis.localStorage).setItem(recordKey,JSON.stringify(record));}catch{saved=false;}
   return {record,saved};
 }

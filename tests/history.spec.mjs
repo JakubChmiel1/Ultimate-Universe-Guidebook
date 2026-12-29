@@ -14,7 +14,7 @@ test('chapter has a chronological lesson, expandable topics, own diagrams and ex
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await enter(page);
   await expect(page.locator('.epoch')).toHaveCount(10);
-  await expect(page.locator('.science-figure canvas')).toHaveCount(10);
+  await expect(page.locator('.science-figure canvas')).toHaveCount(topics.reduce((n,topic)=>n+1+topic.explorations.length,0));
   expect(new Set(questions.map(q=>q.topic))).toEqual(new Set(topics.map(topic=>topic.id)));
   for(const canvas of await page.locator('.science-figure canvas').all())expect(await canvas.evaluate(c=>c.width)).toBeGreaterThan(300);
   await page.locator('#epoch-poczatek details').first().locator('summary').click();
@@ -81,10 +81,10 @@ test('quiz covers all topics once, shuffles answers, explains mistakes and prese
   }
   expect(orders[0]).not.toEqual(orders[1]);
   await page.getByRole('button',{name:'Zamknij test',exact:true}).click();
-  await expect(page.locator('#history-best')).toHaveText('32 / 32 · 100%');
+  await expect(page.locator('#history-best')).toHaveText(`${questions.length} / ${questions.length} · 100%`);
   await page.reload();await page.getByRole('button',{name:'Start',exact:true}).click();
   await page.getByRole('button',{name:'Otwórz rozdział 1: Historia wszechświata',exact:true}).click();
-  await expect(page.locator('#history-best')).toHaveText('32 / 32 · 100%');
+  await expect(page.locator('#history-best')).toHaveText(`${questions.length} / ${questions.length} · 100%`);
 });
 
 test('an unfinished quiz can restart at question eight without losing the saved best score',async({page})=>{
@@ -101,7 +101,7 @@ test('an unfinished quiz can restart at question eight without losing the saved 
     await page.locator('.quiz-answer').filter({hasText:question.correct}).click();
     await page.locator('#quiz-next').click();
   }
-  await expect(page.locator('.quiz-progress')).toContainText('Pytanie 8 z 32');
+  await expect(page.locator('.quiz-progress')).toContainText(`Pytanie 8 z ${questions.length}`);
   await expect(page.locator('.quiz-progress')).toContainText('7 pkt');
   await page.locator('.quiz-answer').first().click();
   await page.locator('#history-quiz').evaluate(dialog=>{dialog.scrollTop=dialog.scrollHeight;});
@@ -109,7 +109,7 @@ test('an unfinished quiz can restart at question eight without losing the saved 
   await expect(restart).toBeInViewport();
   expect((await restart.boundingBox()).height).toBeGreaterThanOrEqual(48);
   await restart.click();
-  await expect(page.locator('.quiz-progress')).toContainText('Pytanie 1 z 32');
+  await expect(page.locator('.quiz-progress')).toContainText(`Pytanie 1 z ${questions.length}`);
   await expect(page.locator('.quiz-progress')).toContainText('0 pkt');
   await expect(page.locator('#quiz-feedback')).toHaveCount(0);
   for(const button of await page.locator('.quiz-answer').all())await expect(button).toBeEnabled();
@@ -173,7 +173,12 @@ test('definitions explain their own terms, support history and work over a comic
 test('inline illustrations animate, pause, replay and offer discrete steps with reduced motion',async({page})=>{
   test.setTimeout(45000);
   await enter(page);
-  const figure=page.locator('#epoch-poczatek .science-figure');
+  // The new screen exists before its view-transition overlay stops receiving input.
+  await page.evaluate(async()=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    await Promise.all(document.getAnimations().filter(animation=>animation.effect?.pseudoElement?.startsWith('::view-transition')).map(animation=>animation.finished.catch(()=>{})));
+  });
+  const figure=page.locator('#epoch-poczatek > .science-figure');
   const play=figure.locator('[data-play-figure]');
   const value=()=>figure.locator('progress').evaluate(el=>el.value);
   await play.click();await expect(play).toHaveText('Wstrzymaj');

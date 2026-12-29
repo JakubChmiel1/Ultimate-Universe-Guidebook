@@ -1,7 +1,11 @@
+import { structureTerms } from './structure-terms.mjs';
+import { cosmicTerms } from './cosmic-terms.mjs';
 // Definitions are deliberately short. Related entries can be opened without
 // leaving the lesson, including from another definition or a quiz explanation.
 const term=(id,title,pattern,meaning,example,related=[])=>({id,title,pattern,meaning,example,related});
 export const terms=[
+  ...cosmicTerms,
+  ...structureTerms,
   term('universe','Wszechświat','wszechświ[\\p{L}]*|kosmos[\\p{L}]*','Całość przestrzeni oraz wszystkiego, co się w niej znajduje: między innymi materii i światła. Kosmos to inne określenie wszechświata.','Ziemia, Słońce i wszystkie galaktyki należą do wszechświata.',['matter','galaxy']),
   term('matter','Materia','materi[\\p{L}]*','To, z czego zbudowane są rzeczy, na przykład skała, woda, powietrze i nasze ciała. Zwykła materia składa się z bardzo małych składników.','Nawet niewidoczne powietrze jest materią. Nie wszystko w kosmosie jest jednak zwykłą materią.',['particle']),
   term('star','Gwiazda','gwiazd[\\p{L}]*','Ogromny obiekt z bardzo gorącej materii, który przez część swojego życia świeci dzięki reakcjom w środku. W zwykłej gwieździe synteza jądrowa dostarcza energii.','Słońce jest gwiazdą. Inne gwiazdy wyglądają dla nas jak małe punkty przede wszystkim dlatego, że są bardzo daleko.',['matter','fusion','energy','solar-system']),
@@ -71,17 +75,25 @@ export const terms=[
 export const escapeText=text=>String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const ordered=[...terms].sort((a,b)=>b.pattern.length-a.pattern.length);
 const scanner=new RegExp(`(?<![\\p{L}\\p{N}])(?:${ordered.map(item=>item.pattern).join('|')})(?![\\p{L}])`,'giu');
-const matchers=ordered.map(item=>[item.id,new RegExp(`^(?:${item.pattern})$`,'iu')]);
-const cache=new Map();
-function termId(word){if(!cache.has(word))cache.set(word,matchers.find(([,pattern])=>pattern.test(word))?.[0]);return cache.get(word);}
-export function findTerms(text){return [...new Set([...String(text).matchAll(scanner)].map(match=>termId(match[0])).filter(Boolean))];}
+const prefixes=ordered.map(item=>[item.id,new RegExp(`^(?:${item.pattern})(?![\\p{L}])`,'iu')]);
+function* scanTerms(text){
+  const search=new RegExp(scanner);let match;
+  while((match=search.exec(text))){
+    let best={index:match.index,word:match[0],id:null};
+    const tail=text.slice(match.index);
+    for(const[id,pattern]of prefixes){const candidate=pattern.exec(tail);if(candidate&&(!best.id||candidate[0].length>best.word.length))best={index:match.index,word:candidate[0],id};}
+    search.lastIndex=best.index+best.word.length;yield best;
+  }
+}
+export function findTerms(text){return [...new Set([...scanTerms(String(text))].map(match=>match.id).filter(Boolean))];}
 export function explainWords(text,exclude){
   let end=0,html='';const marked=new Set();
-  for(const match of String(text).matchAll(scanner)){
-    html+=escapeText(String(text).slice(end,match.index));const id=termId(match[0]);
-    if(id&&id!==exclude&&!marked.has(id)){marked.add(id);html+=`<button type="button" class="term-link" data-term="${id}" aria-haspopup="dialog" aria-label="Wyjaśnij: ${escapeText(match[0])}">${escapeText(match[0])}</button>`;}
-    else html+=escapeText(match[0]);
-    end=match.index+match[0].length;
+  for(const match of scanTerms(String(text))){
+    html+=escapeText(String(text).slice(end,match.index));const id=match.id;
+    let punctuation='';
+    if(id&&id!==exclude&&!marked.has(id)){punctuation=String(text).slice(match.index+match.word.length).match(/^[,.;:!?…]/)?.[0]||'';marked.add(id);html+=`<button type="button" class="term-link" data-term="${id}" aria-haspopup="dialog" aria-label="Wyjaśnij: ${escapeText(match.word)}">${escapeText(match.word+punctuation)}</button>`;}
+    else html+=escapeText(match.word);
+    end=match.index+match.word.length+punctuation.length;
   }
   return html+escapeText(String(text).slice(end));
 }

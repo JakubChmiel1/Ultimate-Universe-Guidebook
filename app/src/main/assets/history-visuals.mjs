@@ -1,3 +1,5 @@
+import { paintStructure } from './structure-visuals.mjs';
+import { paintCosmic } from './cosmic-visuals.mjs';
 // Original procedural illustrations, shared by the lesson and its comic panels.
 // Positions, colours, sizes and timing are illustrative, not physical simulations.
 const tau = Math.PI * 2;
@@ -41,6 +43,8 @@ export function paintScene(canvas, mode, progress = 1) {
   };
   for(let i=0;i<42;i++) dot(random(i)*400,random(i+100)*240,.3+random(i+200)*.6,'#cac0de',.12+random(i+300)*.3);
   const t = Math.max(0,Math.min(1,progress));
+  if(mode.startsWith('cosmic-')){paintCosmic(c,mode,t,{dot,ring,line,glow});return;}
+  if(mode.startsWith('structure-')){paintStructure(c,mode,t,{dot,ring,line,glow});return;}
   if (mode === 'expansion') {
     const w=mix(210,344,t),h=mix(114,180,t),x=200-w/2,y=116-h/2;
     c.save();c.shadowColor='#9b76bd22';c.shadowBlur=18;
