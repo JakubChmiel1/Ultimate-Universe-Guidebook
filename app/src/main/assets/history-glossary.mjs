@@ -1,6 +1,8 @@
 import {explanationPanels} from './stellar-explanation-ui.mjs';
 import {termExplanations} from './stellar-explanations.mjs';
 import { terms, escapeText, explainWords, termButton } from './history-terms.mjs';
+import {observationButton} from './observation-gallery.mjs';
+import {termCollections} from './observation-data.mjs';
 const $=selector=>document.querySelector(selector);
 const plain=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const wikiPages={quasistar:'Quasistar',qgp:'Plazma_kwarkowo-gluonowa',cmb:'Mikrofalowe_promieniowanie_tła',population:'Populacje_gwiazdowe','big-bang':'Wielki_Wybuch',galaxy:'Galaktyka',recombination:'Rekombinacja_(fizyka)'};
@@ -32,7 +34,7 @@ export class HistoryGlossary {
       const item=terms.find(term=>term.id===id);if(!item)return;
       $('#term-title').textContent=item.title;
       const url=wikiPages[id]?`https://pl.wikipedia.org/wiki/${encodeURIComponent(wikiPages[id])}`:`https://pl.wikipedia.org/w/index.php?search=${encodeURIComponent(item.title)}`;
-      $('#term-definition').innerHTML=`<div class="term-meaning">${explainWords(item.meaning,id)}</div><div class="term-example"><span>NA PROSTYM PRZYKŁADZIE</span><p>${explainWords(item.example,id)}</p></div>${explanationPanels(termExplanations[id],{exclude:id})}${item.related.length?`<div class="term-related"><span>Rozwiń także</span><div>${item.related.map(termButton).join('')}</div></div>`:''}<a class="reference-link" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">Więcej w Wikipedii <span aria-hidden="true">↗</span></a>`;
+      $('#term-definition').innerHTML=`<div class="term-meaning">${explainWords(item.meaning,id)}</div><div class="term-example"><span>NA PROSTYM PRZYKŁADZIE</span><p>${explainWords(item.example,id)}</p></div>${explanationPanels(termExplanations[id],{exclude:id})}${observationButton(termCollections[id])}${item.related.length?`<div class="term-related"><span>Rozwiń także</span><div>${item.related.map(termButton).join('')}</div></div>`:''}<a class="reference-link" href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">Więcej w Wikipedii <span aria-hidden="true">↗</span></a>`;
     }
     $('#term-dialog').scrollTop=0;
     if($('#term-dialog').open)$('#term-title').focus({preventScroll:true});

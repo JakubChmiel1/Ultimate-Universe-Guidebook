@@ -1,0 +1,4 @@
+.lesson-view[data-chapter=galaxy] .history-hero:before{background-image:url('./illustrations/milky-way.svg')}
+.galaxy-lab .lab-chips{margin:18px 0}.galaxy-lab .lab-results>p{grid-column:1/-1}.galaxy-lab .lab-field>span{line-height:1.75}.galaxy-lab .lab-note{font-size:.8125rem;line-height:1.9}.galaxy-lab input:focus-visible{outline:2px solid #d5b9e8;outline-offset:3px}
+.galaxy-lab .lab-input input{min-height:44px}
+@media(max-width:420px){.galaxy-lab .lab-results{grid-template-columns:1fr}.galaxy-lab .lab-chips button{flex:1 1 43%}}

@@ -3,10 +3,12 @@ import { cosmicTerms } from './cosmic-terms.mjs';
 import { stellarTerms } from './stellar-terms.mjs';
 import { planetTerms } from './planet-terms.mjs';
 import {observingTerms} from './stellar-observing-terms.mjs';
+import {galaxyTerms} from './galaxy-terms.mjs';
 // Definitions are deliberately short. Related entries can be opened without
 // leaving the lesson, including from another definition or a quiz explanation.
 const term=(id,title,pattern,meaning,example,related=[])=>({id,title,pattern,meaning,example,related});
 export const terms=[
+  ...galaxyTerms,
   ...observingTerms,
   ...planetTerms,
   ...stellarTerms,

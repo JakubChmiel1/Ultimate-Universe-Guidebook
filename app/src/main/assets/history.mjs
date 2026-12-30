@@ -10,8 +10,11 @@ import { stages } from './history-stages.mjs';
 import { CosmicCalendar, calendarMarkup } from './cosmic-calendar.mjs';
 import { StellarLabs, stellarMarkup } from './stellar-labs.mjs';
 import {PlanetLabs,planetMarkup} from './planet-labs.mjs';
+import {GalaxyLabs,galaxyMarkup} from './galaxy-labs.mjs';
 import { stellarPaths } from './stellar-paths.mjs';
 import { StellarPathPlayer, pathPlayerMarkup, pathOutlineMarkup } from './stellar-path-player.mjs';
+import {ObservationGallery,observationButton} from './observation-gallery.mjs';
+import {sceneCollections} from './observation-data.mjs';
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -28,8 +31,9 @@ export class GuideLesson {
     this.calendar=this.chapter.id==='history'?new CosmicCalendar($('#epoch-kalendarz'),{openDialog:this.openDialog,closeDialog:this.closeDialog}):null;
     this.animator=new ComicAnimator($('#comic-canvas'),reducedMotion);
     this.figures=new InlineAnimations(this.scroller,reducedMotion,()=>this.labs?.pause());
-    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='planets'?new PlanetLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):null;
+    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='planets'?new PlanetLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='galaxy'?new GalaxyLabs(this.scroller):null;
     this.glossary=new HistoryGlossary({openDialog,pause:()=>this.pauseVisuals()});
+    this.observationGallery=new ObservationGallery({openDialog});
     this.resize=new ResizeObserver(()=>this.refresh());
     this.resize.observe(this.scroller);
     this.resize.observe($('#history-content'));
@@ -66,7 +70,7 @@ export class GuideLesson {
     // Keep references in the system browser on Android; the local host stays offline.
     document.addEventListener('click',event=>{
       const anchor=event.target.closest('a[target="_blank"]');
-      if(anchor?.closest('#lesson,#term-dialog')&&typeof window.UniverseHost?.closeApp==='function'){event.preventDefault();window.location.assign(anchor.href);}
+      if(anchor?.closest('#lesson,#term-dialog,#observation-dialog')&&typeof window.UniverseHost?.closeApp==='function'){event.preventDefault();window.location.assign(anchor.href);}
     });
   }
   renderLesson(){
@@ -76,14 +80,14 @@ export class GuideLesson {
     $('#history-nav-title').textContent=this.chapter.menuTitle;
     $('#history-navigation .eyebrow').textContent=`ROZDZIAŁ ${this.chapter.number}`;
     $('#quiz-title').textContent=this.chapter.quizTitle;
-    const scienceFigure=topic=>`<figure class="science-figure"><canvas data-scene="${topic.art}" role="img" aria-label="${escape(topic.caption)}"></canvas><div class="science-steps" aria-label="Etapy animacji">${stages[topic.art].map(([title],index)=>`<button data-figure-step="${index}" aria-label="Etap ${index+1}: ${escape(title)}" aria-pressed="${index===0}"><span>${index+1}</span></button>`).join('')}</div><div class="figure-description"><strong class="figure-phase-title">${stages[topic.art][0][0]}</strong><p class="figure-phase-text">${explainWords(stages[topic.art][0][1])}</p></div><div class="figure-controls"><button data-play-figure class="figure-play" aria-label="Steruj animacją: ${escape(topic.title)}">Odtwórz animację</button><progress max="1" value="0" aria-label="Postęp animacji"></progress></div><figcaption>${explainWords(topic.caption)}</figcaption></figure>`;
+    const scienceFigure=topic=>`<figure class="science-figure"><canvas data-scene="${topic.art}" role="img" aria-label="${escape(topic.caption)}"></canvas><div class="science-steps" aria-label="Etapy animacji">${stages[topic.art].map(([title],index)=>`<button data-figure-step="${index}" aria-label="Etap ${index+1}: ${escape(title)}" aria-pressed="${index===0}"><span>${index+1}</span></button>`).join('')}</div><div class="figure-description"><strong class="figure-phase-title">${stages[topic.art][0][0]}</strong><p class="figure-phase-text">${explainWords(stages[topic.art][0][1])}</p></div><div class="figure-controls"><button data-play-figure class="figure-play" aria-label="Steruj animacją: ${escape(topic.title)}">Odtwórz animację</button><progress max="1" value="0" aria-label="Postęp animacji"></progress></div><figcaption>${explainWords(topic.caption)}</figcaption></figure>${observationButton(this.chapter.id+':'+topic.id)}`;
     const storyCard=id=>`<button class="story-card" data-story="${id}"><span class="story-preview" aria-hidden="true"><span></span><span></span><span></span><b>▶</b></span><span class="story-label">ANIMOWANA OPOWIEŚĆ</span><strong>${stories[id].title}</strong><span>${stories[id].subtitle}</span><span class="story-action">Otwórz komiks <span aria-hidden="true">→</span></span></button>`;
     $('#history-content').innerHTML=`<header class="history-hero"><span class="eyebrow">ROZDZIAŁ ${this.chapter.number}</span><h2 id="history-title" tabindex="-1">${this.chapter.title}<br/><em>${this.chapter.titleEnd}</em></h2><p>${explainWords(this.chapter.intro)}</p></header>
       <button class="glossary-open" data-glossary-open>Słownik pojęć <span aria-hidden="true">↗</span></button>
       <div class="epoch-list">${topics.map(topic=>`<section class="epoch" id="epoch-${topic.id}" aria-labelledby="epoch-title-${topic.id}"><div class="epoch-time"><span aria-hidden="true"></span>${topic.date}</div><h3 id="epoch-title-${topic.id}" tabindex="-1">${explainWords(topic.title)}</h3><p>${explainWords(topic.text[0])}</p>${scienceFigure(topic)}<p>${explainWords(topic.text[1])}</p><aside class="takeaway"><span>ZAPAMIĘTAJ</span><p>${explainWords(topic.takeaway)}</p></aside>
         <div class="topic-panels">${topic.details.map(([title,text])=>`<details class="topic-panel"><summary>${title}<span aria-hidden="true">+</span></summary><div>${title.startsWith('Quasi')?'<span class="hypothesis-label">HIPOTEZA</span>':''}<p>${explainWords(text)}</p>${title.startsWith('Quasi')?wiki('Quasistar','Quasi-gwiazdy w Wikipedii'):''}</div></details>`).join('')}</div>
         ${this.chapter.id==='stars'?explanationPanels(topicExplanations[topic.id],{expanded:['neutronowe','biale','wnetrze'].includes(topic.id)}):''}
-        ${topic.lab?(this.chapter.id==='planets'?planetMarkup(topic.lab):stellarMarkup(topic.lab)):''}
+        ${topic.lab?(this.chapter.id==='planets'?planetMarkup(topic.lab):this.chapter.id==='galaxy'?galaxyMarkup(topic.lab):stellarMarkup(topic.lab)):''}
         ${(topic.explorations||[]).map(extra=>`<div class="topic-exploration" id="explore-${extra.id}"><h4>${explainWords(extra.title)}</h4><p>${explainWords(extra.text[0])}</p>${scienceFigure(extra)}<p>${explainWords(extra.text[1])}</p>${extra.details.map(([title,text])=>`<details class="topic-panel"><summary>${title}<span aria-hidden="true">+</span></summary><div><p>${explainWords(text)}</p></div></details>`).join('')}<div class="epoch-references">${wiki(extra.wiki)}${link(sources[extra.source][1],sources[extra.source][0],'source-link')}</div></div>`).join('')}
         <div class="epoch-references">${wiki(topic.wiki)}${link(sources[topic.source][1],sources[topic.source][0],'source-link')}</div></section>${topic.story?storyCard(topic.story):''}`).join('')}</div>${this.chapter.id==='history'?calendarMarkup():''}
       <section id="history-test-panel" class="knowledge-panel" aria-labelledby="test-panel-title"><span class="eyebrow">TWOJA KOLEJ</span><h3 id="test-panel-title" tabindex="-1">Ile z tej podróży<br/>zostaje z Tobą?</h3><div class="best-score"><span>Twój najlepszy wynik</span><output id="history-best">Jeszcze bez próby</output></div><button id="quiz-start" class="button primary">Sprawdź swoją wiedzę</button><small id="score-storage-note" hidden></small></section>
@@ -99,7 +103,7 @@ export class GuideLesson {
     this.closePath();this.pauseVisuals();this.figures.destroy();this.labs?.destroy();this.sessions.set(this.chapter.id,this.quiz);
     this.chapter=guideChapters[id];this.quiz=this.sessions.get(id)||null;this.pendingTarget=null;
     this.renderLesson();this.figures=new InlineAnimations(this.scroller,this.reducedMotion,()=>this.labs?.pause());
-    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='planets'?new PlanetLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):null;
+    this.labs=this.chapter.id==='stars'?new StellarLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='planets'?new PlanetLabs(this.scroller,this.reducedMotion,()=>this.figures.pauseAll()):this.chapter.id==='galaxy'?new GalaxyLabs(this.scroller):null;
     this.calendar=this.chapter.id==='history'?new CosmicCalendar($('#epoch-kalendarz'),{openDialog:this.openDialog,closeDialog:this.closeDialog}):null;
     $('#lesson').dataset.chapter=id;
   }
@@ -157,6 +161,7 @@ export class GuideLesson {
     $('#comic-prev').disabled=index===0;$('#comic-next').disabled=index===this.story.frames.length-1;
     $('#comic-canvas').setAttribute('aria-label',`${title}. ${text}`);
     this.animator.play(mode);
+    $('#comic-observations').innerHTML=observationButton(sceneCollections.get(mode));
   }
   openQuiz(){if(!this.quiz)this.quiz=new HistoryQuiz(this.chapter.questions);this.openDialog('history-quiz');this.renderQuiz();}
   renderQuiz(){$('#quiz-restart').hidden=this.quiz.finished;if(this.quiz.finished)this.renderResult();else this.renderQuestion();}
