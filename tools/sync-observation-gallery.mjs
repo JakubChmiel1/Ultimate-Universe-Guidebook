@@ -6,8 +6,12 @@ import {gallerySources} from './gallery-sources.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),dest=path.join(root,'app/src/main/assets/observations');
 const plain=h=>h.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const get=async url=>{let error;for(let i=0;i<3;i++){try{const r=await fetch(url,{headers:{'User-Agent':'UltimateUniverseGuidebook/0.1 (educational image attribution)'},signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error(`${r.status}: ${url}`);return r;}catch(e){error=e;}}throw error;};
-await fs.mkdir(dest,{recursive:true});const records=[];
-for(let offset=0;offset<gallerySources.length;offset+=4){await Promise.all(gallerySources.slice(offset,offset+4).map(async seed=>{
+// Optional IDs allow adding observations without downloading unchanged files again.
+const only=process.argv.slice(2),selected=only.length?gallerySources.filter(s=>only.includes(s.id)):gallerySources;
+if(only.some(id=>!gallerySources.some(s=>s.id===id)))throw Error('Unknown observation ID');
+await fs.mkdir(dest,{recursive:true});
+const records=only.length?(await import(new URL('../app/src/main/assets/observations/catalog.mjs',import.meta.url))).observations.filter(o=>!only.includes(o.id)):[];
+for(let offset=0;offset<selected.length;offset+=4){await Promise.all(selected.slice(offset,offset+4).map(async seed=>{
  let source,image,credit,license,licenseUrl,sourceTitle;
  if(seed.provider==='nasa'){
   const j=await(await get('https://images-api.nasa.gov/search?nasa_id='+encodeURIComponent(seed.remote))).json();const item=j.collection.items.find(x=>x.data?.[0]?.nasa_id===seed.remote);if(!item)throw Error('Missing NASA record '+seed.remote);const d=item.data[0];sourceTitle=d.title;

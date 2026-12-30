@@ -8,6 +8,30 @@ const interior='Nie fotografujemy bezpośrednio wnętrza gwiazdy. Przekroje w le
 const noGeometry='Siatka, orbita i strzałki w lekcji są modelami. Poniższe obserwacje pokazują rzeczywiste obiekty lub skutki grawitacji, a nie sfotografowaną kratkę przestrzeni.';
 const noExoSurface='Nie mamy tu fotografii kontynentów ani wnętrz opisanych egzoplanet. Obrazy przedstawiają prawdziwe obserwacje wskazanych układów, dysków i porównawczych planet; podpis mówi, co dokładnie widać.';
 export const observationCollections={
+ 'solar:poczatek':collection('hl-tau protostar','Zdjęcia pokazują inne młode układy, nie narodziny naszego Słońca sprzed 4,6 miliarda lat.'),
+ 'solar:dysk':collection('hl-tau snow-line','HL Tauri i V883 Orionis są osobnymi układami porównawczymi. Nie jest to seria zdjęć formowania Układu Słonecznego.'),
+ 'solar:slonce':collection('sun solar-spectrum','Widoczna warstwa i widmo Słońca. Nie jest to fotografia jego jądra; kolory obserwacji SDO przypisano niewidocznym falom.'),
+ 'solar:swiatlo-slonca':collection('sun','Obserwacja pokazuje zewnętrzne części Słońca. Nie fotografujemy losowej drogi energii we wnętrzu ani jednego fotonu od jądra do Ziemi.'),
+ 'solar:aktywnosc':collection('sun','To rzeczywisty obraz Słońca z SDO. Nie jest zapisem wszystkich etapów rozbłysku i dotarcia wyrzutu do Ziemi.'),
+ 'solar:mapa':collection('sun mercury venus earth mars jupiter saturn uranus neptune','Oddzielne zdjęcia mają różne powiększenia i sposoby przedstawienia barw. Nie porównuj rozmiarów planet z wielkości ich fotografii.'),
+ 'solar:merkur':collection('mercury'),
+ 'solar:wenus':collection('venus','Obraz przedstawia obserwowaną planetę. Żadna fotografia nie odsłania bezpośrednio metalicznego jądra pod skorupą.'),
+ 'solar:ziemia':collection('earth'),
+ 'solar:mars':collection('mars'),
+ 'solar:planetoidy':collection('ceres','Rzeczywiste zbliżenie krateru na Ceres. To jeden mieszkaniec głównego pasa, nie fotografia wszystkich planetoid ani ich rozstawienia.'),
+ 'solar:jowisz':collection('jupiter','Obserwujemy górne warstwy atmosfery. Wodór metaliczny i rozmyte wnętrze poznajemy pośrednio, nie fotografujemy ich przez chmury.'),
+ 'solar:saturn':collection('saturn','Obraz pokazuje planetę i pierścienie z zewnątrz. Przekrój wnętrza w lekcji jest modelem opartym na pomiarach.'),
+ 'solar:spadanie':collection('','Nie mamy obrazu niezniszczalnego obiektu zawisającego w głębi Jowisza. Zdjęcie zewnętrznych chmur nie byłoby potwierdzeniem takiego eksperymentu.'),
+ 'solar:uran':collection('uranus','Zewnętrzna atmosfera, bez fotografii głębokich mieszanin. Jasność i nasycenie zależą od instrumentu i obróbki.'),
+ 'solar:neptun':collection('neptune','Obraz planety z zewnątrz, nie zdjęcie modelowych warstw wnętrza. Barwa publikowanego obrazu może być wzmocniona w obróbce.'),
+ 'solar:ksiezyce':collection('europa enceladus titan-haze moon','Każda obserwacja identyfikuje inny księżyc. Widzimy powierzchnie lub atmosferę, nie bezpośrednio oceany pod lodem. Przekrój w lekcji jest osobnym modelem typu Europa.'),
+ 'solar:pierscienie':collection('saturn uranus neptune jupiter','Cztery różne planety. Pierścienie nie są równie dobrze widoczne na każdej fotografii; brak wyraźnego pierścienia na obrazie nie dowodzi jego nieistnienia.'),
+ 'solar:pluton':collection('pluto'),
+ 'solar:komety':collection('neowise','To kometa NEOWISE sfotografowana z Ziemi. Osobna jasna smuga jest śladem ISS podczas długiej ekspozycji, nie jej drugim ogonem. Nie jest to przekrój ani zdjęcie szczegółów jądra komety.'),
+ 'solar:granice':collection('pluto neptune','Obserwowane ciała pomagają wskazać skalę obrzeży planetarnych. Nie są fotografiami heliopauzy ani całego obłoku Oorta.'),
+ 'solar:orbity':collection('sun earth','Osobne fotografie obiektów, nie film pełnego obiegu ani zdjęcie narysowanego toru.'),
+ 'solar:pory-roku':collection('earth uranus','Dwie osobno sfotografowane planety. Nie jest to seria pomiarów przechylenia osi ani przebiegu pór roku.'),
+ 'solar:przyszlosc':collection('pi-gruis planetary-nebula sirius','To inne obiekty ilustrujące późne etapy małych gwiazd. Nie są fotografiami przyszłego Słońca ani pewnym widokiem losu Ziemi.'),
  'history:poczatek':collection('cmb deep-field cosmic-web',early),
  'history:kwarki':collection("","Nie mamy bezpośredniego obrazu kwarkowo-gluonowej plazmy w pierwszych chwilach wszechświata. Mapa CMB pokazuje znacznie późniejszą epokę, więc nie zastępujemy nią fotografii tego stanu."),
  'history:jadra':collection("","Nie mamy fotografii tworzenia pierwszych lekkich jąder. Animacja przedstawia naukowy model procesu, a nie odtworzony zapis fotograficzny."),
@@ -141,5 +165,7 @@ export const sceneCollections=new Map();
 for(const[mode,key]of Object.entries({confinement:'history:kwarki',annihilation:'history:kwarki',plasma:'history:atomy',release:'history:atomy',redshift:'history:kolor-swiatla',dark:'history:ciemne-wieki',ignite:'history:pierwsze-gwiazdy',supernova:'stars:supernowe',reionization:'history:pierwsze-gwiazdy','galaxy-encounter':'galaxy:andromeda'}))sceneCollections.set(mode,key);
 for(const[chapter,c]of Object.entries(guideChapters))for(const topic of c.topics){sceneCollections.set(topic.art,chapter+':'+topic.id);for(const extra of topic.explorations||[])sceneCollections.set(extra.art,chapter+':'+extra.id);}
 export const termCollections={
+ ceres:'solar:planetoidy',pluto:'solar:pluton','solar-moons':'solar:ksiezyce','solar-planets':'solar:mapa','kuiper-belt':'solar:pluton',comet:'solar:komety',
+
  milkyway:'galaxy:pas',saga:'galaxy:centrum',m87:'stars:atlas',giant:'path:giant','black-hole':'stars:horyzont','stellar-horizon':'stars:horyzont',quasistar:'history:pierwsze-gwiazdy',cmb:'history:cmb',galaxy:'history:galaktyki',moon:'structure:ksiezyc',proxima:'structure:sasiedzi','solar-system':'structure:uklad',andromeda:'galaxy:andromeda','local-group':'structure:grupa',laniakea:'structure:laniakea','virgo-cluster':'structure:gromada','bootes-void':'structure:wielka-pustka','great-attractor':'structure:wielki-atraktor','cosmic-web':'structure:siec','white-dwarf':'stars:biale','red-dwarf':'path:red','brown-dwarf':'path:brown','black-dwarf':'path:black','blue-dwarf':'path:blue','red-giant':'path:giant',supernova:'stars:supernowe','neutron-star':'stars:neutronowe',pulsar:'stars:pulsary',magnetar:'stars:pulsary','crab-nebula':'galaxy:krab','orion-nebula':'galaxy:orion','omega-centauri':'galaxy:gromady',pleiades:'galaxy:gromady','fermi-bubbles':'galaxy:bable','magellanic-clouds':'galaxy:satelity','protoplanetary-disk':'planets:dysk','rocky-planet':'planets:skaliste','gas-giant':'planets:gazowe','ice-giant':'planets:lodowe',betelgeuse:'stars:betelgeza-czas',polaris:'stars:wiele-gwiazd','ton618':'stars:ton-scale'
 };

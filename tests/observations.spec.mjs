@@ -4,18 +4,18 @@ import {createHash} from 'node:crypto';
 import {guideChapters} from '../app/src/main/assets/guide-chapters.mjs';
 import {stellarPaths} from '../app/src/main/assets/stellar-paths.mjs';
 import {observations,observationCollections,sceneCollections,observationById} from '../app/src/main/assets/observation-data.mjs';
-const labels={history:'Historia wszechświata',structure:'Struktura wszechświata',stars:'Ewolucja gwiazd',planets:'Powstawanie planet',galaxy:'Droga Mleczna'};
+const labels={history:'Historia wszechświata',structure:'Struktura wszechświata',stars:'Ewolucja gwiazd',planets:'Powstawanie planet',galaxy:'Droga Mleczna',solar:'Układ Słoneczny'};
 const open=async(page,id='stars')=>{await page.goto('/');await page.getByRole('button',{name:'Start',exact:true}).click();await page.getByRole('button',{name:`Otwórz rozdział ${guideChapters[id].number}: ${labels[id]}`,exact:true}).click();};
 const photo=page=>page.locator('#observation-image');
 const close=async page=>{await page.getByRole('button',{name:'Zamknij galerię',exact:true}).click();await expect(page.locator('#observation-dialog')).not.toBeVisible();};
 
 test('all chapter topics, expansions, comics and stellar stages link to attributed observation assets',()=>{
- expect(observations).toHaveLength(64);expect(new Set(observations.map(o=>o.id)).size).toBe(64);const used=new Set();
+ expect(observations).toHaveLength(69);expect(new Set(observations.map(o=>o.id)).size).toBe(69);const used=new Set();
  for(const [key,g]of Object.entries(observationCollections))for(const id of g.ids){expect(observationById.has(id),key+' -> '+id).toBe(true);used.add(id);}
  for(const[id,c]of Object.entries(guideChapters)){for(const t of c.topics){expect(observationCollections[id+':'+t.id],id+':'+t.id).toBeTruthy();for(const x of t.explorations||[])expect(observationCollections[id+':'+x.id]).toBeTruthy();}for(const s of Object.values(c.stories))for(const f of s.frames)expect(sceneCollections.has(f[3]),f[3]).toBe(true);}
  for(const path of stellarPaths)for(const step of path.steps)expect(observationCollections['path:'+step.kind]).toBeTruthy();
  for(const o of observations){expect(used.has(o.id),o.id).toBe(true);const data=fs.readFileSync(new URL('../app/src/main/assets/'+o.src.slice(2),import.meta.url));expect(createHash('sha256').update(data).digest('hex')).toBe(o.sha256);expect(data.length).toBe(o.bytes);expect(o.credit.length).toBeGreaterThan(2);expect(o.source).toMatch(/^https:\/\//);expect(o.licenseUrl).toMatch(/^https:\/\//);expect(o.caption.length).toBeGreaterThan(50);}
- const files=fs.readdirSync(new URL('../app/src/main/assets/observations/',import.meta.url));expect(files.length).toBe(65);
+ const files=fs.readdirSync(new URL('../app/src/main/assets/observations/',import.meta.url));expect(files.length).toBe(70);
  expect(observationCollections['path:black'].note).toMatch(/nie mamy/i);expect(observationById.get('ton').caption).toContain('Nie rozdziela');expect(observationById.get('fermi').provider).toBe('static');
 });
 
@@ -32,7 +32,7 @@ test('images match the phenomenon and unavailable stages have no substitute phot
  await page.locator('#explore-ton-scale [data-observations]').click();await expect(photo(page)).toBeVisible();await expect(photo(page)).toHaveAttribute('src','./observations/ton.jpg');expect(await page.locator('#observation-note').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('#observation-image').getBoundingClientRect().top)).toBe(true);
 });
 
-test('galleries work in all five chapters with credits, image controls, zoom and native back',async({page})=>{
+test('galleries work in all six chapters with credits, image controls, zoom and native back',async({page})=>{
  test.setTimeout(60000);await page.emulateMedia({reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const[id,c]of Object.entries(guideChapters)){await open(page,id);await expect(page.locator('#history-content [data-observations]')).toHaveCount(c.topics.length+c.topics.reduce((n,t)=>n+(t.explorations?.length||0),0));const b=page.locator('#history-content [data-observations]').first();await b.click();await expect(photo(page)).toBeVisible();await expect(page.locator('#observation-credit')).not.toBeEmpty();await expect(page.locator('#observation-source')).toHaveAttribute('href',/^https:/);await page.evaluate(()=>window.universeGuide.back());await expect(page.locator('#observation-dialog')).not.toBeVisible();await expect(b).toBeFocused();}
  await open(page);await page.locator('#epoch-atlas>[data-observations]').click();await expect(photo(page)).toBeVisible();await expect(page.locator('#observation-prev')).toBeDisabled();await page.keyboard.press('ArrowRight');await expect(page.locator('#observation-subject')).toContainText('Krab');await page.keyboard.press('ArrowLeft');await expect(page.locator('#observation-subject')).toContainText('Syriusz');await page.getByRole('button',{name:'Pokaż: M87* · pierwszy obraz opublikowany w 2019 r.',exact:true}).click();await expect(page.locator('#observation-credit')).toHaveText('EHT Collaboration');await expect(photo(page)).toHaveAttribute('src','./observations/m87.jpg');await page.locator('#observation-zoom').click();await expect(page.locator('.observation-image-scroll')).toHaveClass(/zoomed/);await page.locator('#observation-zoom').click();await expect(page.locator('.observation-image-scroll')).not.toHaveClass(/zoomed/);await page.locator('#observation-next').click();await expect(page.locator('#observation-next')).toBeDisabled();await close(page);expect(errors).toEqual([]);

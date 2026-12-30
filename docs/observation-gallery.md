@@ -1,6 +1,6 @@
 # Galerie obserwacji
 
-Wersja 0.1.38 dodaje we wszystkich pięciu gotowych rozdziałach galerie przy tematach, rozwinięciach i komiksach oraz we wszystkich etapach siedmiu ścieżek ewolucji gwiazd. Wybrane hasła słownika także prowadzą do galerii. Galerie zawierają 64 oryginalne pliki obserwacyjne (około 12,75 MB), dołączonych do APK i działających bez internetu. Obrazy wczytują się dopiero po otwarciu galerii; nie ma zewnętrznych usług ani śledzenia.
+Wersja 0.1.39 dodaje we wszystkich sześciu gotowych rozdziałach galerie przy tematach, rozwinięciach i komiksach oraz we wszystkich etapach siedmiu ścieżek ewolucji gwiazd. Wybrane hasła słownika także prowadzą do galerii. Galerie zawierają 69 oryginalnych plików obserwacyjne (około 13,14 MB), dołączonych do APK i działających bez internetu. Obrazy wczytują się dopiero po otwarciu galerii; nie ma zewnętrznych usług ani śledzenia.
 
 Zachowano autorskie animacje objaśniające procesy. Galerie to dodatkowy, osobno oznaczony dostęp do obserwacji. Opis związku obrazu z tematem jest widoczny przed zdjęciem. Przy braku adekwatnego obrazu przycisk prowadzi do wyjaśnienia bez miniatur, fotografii zastępczej i przycisków przewijania. Są miniatury, poprzedni/następny, strzałki klawiatury, gest poziomy i powiększenie 2× z przewijaniem. Systemowy powrót i Escape zamykają galerię oraz przywracają miejsce wywołania. Otwarcie wstrzymuje animacje, nie kasuje testu ani pozycji rozdziału.
 
@@ -33,3 +33,7 @@ Nie zmieniono README ani muzyki. Nie dodano ogólnej licencji do kodu projektu; 
 Dodano 14 obrazów i pomiarów: widmo Słońca UVES, krzywą prędkości radialnej HD 47536, mikrosoczewkowanie OGLE-2005-BLG-390, linię śniegu w dysku V883 Orionis, obraz i widmo planety HR 8799, serię obserwacji SN 1987A, supernową Ia SN 2014J z echem światła, gromadę masywnych gwiazd NGC 3603, kwazar z dżetem 3C 273, Koński Łeb w podczerwieni, olbrzyma π¹ Gruis, pulsar Vela, fragment gromady w Węgielnicy w regionie Wielkiego Atraktora oraz GN-z11. Każdy zachowuje oryginalną atrybucję w manifeście.
 
 Usunięto mylące zastępniki: białego karła przy czarnym lub przyszłym błękitnym karle, pozostałości supernowych przy zderzeniach relatywistycznych cząstek i niestabilności par, M87*/Sgr A* przy GW150914, soczewkę galaktyczną przy wykrywaniu planety przez mikrosoczewkowanie, wykres tranzytu przy prędkości radialnej, mapy innego fragmentu sieci przy pustce w Wolarzu oraz zdjęcia EHT jako przykłady promieniowania Hawkinga lub osobliwości.
+
+## Rozdział 6
+
+Dodano rzeczywiste fotografie Europy (PIA19048), Enceladusa (PIA17202), atmosfery Tytana (PIA06122), krateru Occator na Ceres (PIA20350) i komety NEOWISE z ISS (NHQ202007180001). Podpisy odróżniają powierzchnie od modelowych oceanów, a ślad ISS od ogona komety. Obrazy nie przedstawiają wnętrz planet ani narodzin naszego układu. Importer przyjmuje opcjonalne ID, aby dopisywać obserwacje bez pobierania niezmienionych plików.
