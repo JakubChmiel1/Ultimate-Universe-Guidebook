@@ -22,8 +22,8 @@ test('stellar calculators match physical reference cases, units and invalid boun
 });
 test('chapter covers the tree, distinct concepts, animated topics and three complete comics',async({page})=>{
   test.setTimeout(60000);await page.emulateMedia({reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));await openStars(page);
-  await expect(page.locator('.epoch')).toHaveCount(30);await expect(page.locator('.science-figure canvas')).toHaveCount(32);await expect(page.locator('.stellar-lab')).toHaveCount(15);await expect(page.locator('[data-lab-error]:visible')).toHaveCount(0);
-  expect(new Set(questions.map(q=>q.topic))).toEqual(new Set(topics.map(t=>t.id)));expect(new Set(questions.map(q=>q.id)).size).toBe(82);
+  await expect(page.locator('.epoch')).toHaveCount(35);await expect(page.locator('.science-figure canvas')).toHaveCount(38);await expect(page.locator('.stellar-lab')).toHaveCount(17);await expect(page.locator('[data-lab-error]:visible')).toHaveCount(0);
+  expect(new Set(questions.map(q=>q.topic))).toEqual(new Set(topics.map(t=>t.id)));expect(new Set(questions.map(q=>q.id)).size).toBe(94);
   const ids=new Set(terms.map(t=>t.id));expect(ids.size).toBe(terms.length);for(const t of terms)for(const id of t.related)expect(ids.has(id)).toBe(true);
   expect(findTerms('kosmologiczny horyzont zdarzeń, horyzont zdarzeń, gwiazda neutronowa, jądro gwiazdy')).toEqual(['event-horizon','stellar-horizon','neutron-star','stellar-core']);
   await page.getByRole('button',{name:'Tematy rozdziału',exact:true}).click();await page.locator('[data-epoch="granice"]').click();await expect(page.locator('#epoch-title-granice')).toBeFocused();
@@ -55,10 +55,10 @@ test('third chapter quiz covers all topics, restarts and saves an independent be
   test.setTimeout(120000);await page.emulateMedia({reducedMotion:'reduce'});await page.addInitScript(()=>{localStorage.setItem('universe-history-best-v1',JSON.stringify({correct:24,total:32}));localStorage.setItem('universe-structure-best-v1',JSON.stringify({correct:30,total:36}));});await openStars(page);await expect(page.locator('#history-best')).toHaveText('Jeszcze bez próby');await page.locator('#quiz-start').click();
   const bank=new Map(questions.map(q=>[q.prompt,q]));
   const answer=async()=>{const q=bank.get(await page.locator('#quiz-question').textContent());expect(q).toBeTruthy();const answers=await page.locator('.quiz-answer>span:last-child').allTextContents();await page.locator('.quiz-answer').nth(answers.indexOf(q.correct)).click();await page.locator('#quiz-next').click();return q.id;};
-  for(let i=0;i<7;i++)await answer();await expect(page.locator('.quiz-progress')).toContainText('Pytanie 8 z 82');await page.locator('#quiz-restart').click();await expect(page.locator('.quiz-progress')).toContainText('0 pkt');
-  const seen=[];for(let i=0;i<questions.length;i++)seen.push(await answer());expect(new Set(seen).size).toBe(82);await expect(page.locator('.result-best')).toHaveText('Najlepszy wynik: 82 / 82');
-  expect(await page.evaluate(()=>[JSON.parse(localStorage.getItem('universe-history-best-v1')),JSON.parse(localStorage.getItem('universe-structure-best-v1')),JSON.parse(localStorage.getItem('universe-stars-best-v1'))])).toEqual([{correct:24,total:32},{correct:30,total:36},{correct:82,total:82}]);
-  await openStars(page);await expect(page.locator('#history-best')).toHaveText('82 / 82 · 100%');
+  for(let i=0;i<7;i++)await answer();await expect(page.locator('.quiz-progress')).toContainText('Pytanie 8 z 94');await page.locator('#quiz-restart').click();await expect(page.locator('.quiz-progress')).toContainText('0 pkt');
+  const seen=[];for(let i=0;i<questions.length;i++)seen.push(await answer());expect(new Set(seen).size).toBe(94);await expect(page.locator('.result-best')).toHaveText('Najlepszy wynik: 94 / 94');
+  expect(await page.evaluate(()=>[JSON.parse(localStorage.getItem('universe-history-best-v1')),JSON.parse(localStorage.getItem('universe-structure-best-v1')),JSON.parse(localStorage.getItem('universe-stars-best-v1'))])).toEqual([{correct:24,total:32},{correct:30,total:36},{correct:94,total:94}]);
+  await openStars(page);await expect(page.locator('#history-best')).toHaveText('94 / 94 · 100%');
 });
 test('stellar laboratories and branching tree fit phones and landscape with enlarged text',async({browser})=>{
   test.setTimeout(90000);
@@ -150,7 +150,7 @@ test('HR labels keep the selected star clear of the main sequence caption',async
 
 test('all chapter topics and route stages have deeper offline answers with valid term links',()=>{
   const ids=new Set(terms.map(term=>term.id));
-  for(const topic of topics){expect(topicExplanations[topic.id]?.length).toBeGreaterThan(0);for(const key of topicExplanations[topic.id])expect(stellarExplanations[key]).toBeTruthy();}
+  for(const topic of topics){const keys=topicExplanations[topic.id];if(keys?.length){for(const key of keys)expect(stellarExplanations[key]).toBeTruthy();}else{expect(topic.details.length).toBeGreaterThanOrEqual(2);for(const [question,answer]of topic.details){expect(question.length).toBeGreaterThan(10);expect(answer.length).toBeGreaterThan(90);}}}
   for(const path of stellarPaths)for(const step of path.steps){expect(stageExplanations[step.kind]?.length).toBeGreaterThan(0);for(const key of stageExplanations[step.kind])expect(stellarExplanations[key]).toBeTruthy();}
   for(const[id,keys]of Object.entries(termExplanations)){expect(ids.has(id),id).toBe(true);for(const key of keys)expect(stellarExplanations[key]).toBeTruthy();}
   expect(findTerms('zasada Pauliego, stan kwantowy, ciśnienie degeneracji neutronów, oddziaływania jądrowe, wychwyt elektronów')).toEqual(['pauli-exclusion','quantum-state','neutron-degeneracy','nuclear-force','electron-capture']);

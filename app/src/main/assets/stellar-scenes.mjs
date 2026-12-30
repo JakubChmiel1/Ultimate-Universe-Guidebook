@@ -1,7 +1,9 @@
 import {exampleScenes} from './stellar-examples.mjs';
+import {observingScenes} from './stellar-observing.mjs';
 const scene=(caption,a,b,d)=>({caption,stages:[a,b,d]});
 export const stellarScenes={
   ...exampleScenes,
+  ...observingScenes,
   birth:scene('Gaz zbiera się w obracający obłok i protogwiazdę. Barwy, prędkości i odstępy są umowne.', ['Chłodny obłok','Drobiny oznaczają gaz i pył. Gęstsza część obłoku zaczyna się kurczyć pod wpływem grawitacji.'],['Rośnie protogwiazda','Materiał opada ku środkowi i ogrzewa się. Część układa się w dysk, a część może opuszczać okolice gwiazdy.'],['Zapala się synteza','Jeżeli centrum osiąga odpowiednie warunki, trwałe łączenie wodoru w hel staje się głównym źródłem energii.']),
   interior:scene('Przekrój gwiazdy podobnej do Słońca: jądro, obszar promienisty, konwekcja i widoczna warstwa. Grubości uproszczone.', ['Energia rodzi się w centrum','W gorącym jądrze zachodzą reakcje syntezy. Jasność pokazuje źródło energii, nie pustą komorę spalania.'],['Energia wędruje na zewnątrz','W części promienistej jest wielokrotnie pochłaniana i emitowana. Dalej ruch gazu przenosi energię przez konwekcję.'],['Gwiazda utrzymuje równowagę','Ciśnienie we wnętrzu przeciwdziała ściskaniu grawitacyjnemu. Zewnętrzna warstwa emituje światło w przestrzeń.']),
   hr:scene('Umowny diagram H–R. Temperatura maleje w prawo; jasność rośnie do góry. Osie są logarytmiczne.', ['Układamy gwiazdy według cech','Poziomo jest temperatura widocznej warstwy, pionowo całkowita moc świecenia. To nie mapa położenia w kosmosie.'],['Odsłania się ciąg główny','Większość długo żyjących gwiazd układa się w ukośny pas. Łączy je synteza wodoru w jądrze.'],['Oddzielamy inne etapy','Olbrzymy mogą być chłodne i bardzo jasne. Białe karły bywają gorące, ale słabe, bo mają małą powierzchnię.']),

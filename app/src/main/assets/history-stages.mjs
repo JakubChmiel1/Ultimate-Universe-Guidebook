@@ -1,7 +1,9 @@
 import { structureStages } from './structure-stages.mjs';
 import { additionStages } from './chapter-additions.mjs';
 import { stellarStages } from './stellar-scenes.mjs';
+import { planetStages } from './planet-scenes.mjs';
 export const stages={
+  ...planetStages,
   ...structureStages,
   ...additionStages,
   ...stellarStages,

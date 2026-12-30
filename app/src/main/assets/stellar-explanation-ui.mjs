@@ -2,6 +2,7 @@ import {stellarExplanations} from './stellar-explanations.mjs';
 import {explainWords,escapeText} from './history-terms.mjs';
 
 const sources={
+  'giant-envelope':['Ohio State University · rozrzedzona otoczka olbrzyma','https://www.astronomy.ohio-state.edu/ryden.1/ast162_4/notes15.html'],
   pauli:['OpenStax · podparcie bez paliwa','https://openstax.org/books/astronomy-2e/pages/23-1-the-death-of-low-mass-stars'],
   white:['OpenStax · białe karły','https://openstax.org/books/astronomy-2e/pages/23-1-the-death-of-low-mass-stars'],
   neutron:['NASA · ściśliwość materii neutronowej','https://www.nasa.gov/universe/nasas-nicer-probes-the-squeezability-of-neutron-stars/'],

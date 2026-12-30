@@ -1,5 +1,6 @@
 import {stellarScenes} from './stellar-scenes.mjs';
 import {addStellarExamples} from './stellar-examples.mjs';
+import {addStellarObserving,observingQuestions} from './stellar-observing.mjs';
 import {stellarQuestions} from './stellar-questions.mjs';
 export const sources=[
   ['NASA · gwiazdy','https://science.nasa.gov/universe/stars/'],
@@ -23,7 +24,8 @@ export const sources=[
   ['Badania · niestabilność par','https://online.kitp.ucsb.edu/download/gwaves-m16/woosley/pdf/Woosley_GWaves16_KITP.pdf'],
   ['NASA · brązowe karły','https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-makes-brown-dwarfs-unique/'],
   ['Einstein Online · prędkość światła','https://www.einstein-online.info/en/speed_of_light/'],
-  ['NASA · od śmierci gwiazd do nowych narodzin','https://science.nasa.gov/exoplanets/resources/life-and-death/chapter-7/']
+  ['NASA · od śmierci gwiazd do nowych narodzin','https://science.nasa.gov/exoplanets/resources/life-and-death/chapter-7/'],
+  ['Ohio State University · rozrzedzona otoczka czerwonego olbrzyma','https://www.astronomy.ohio-state.edu/ryden.1/ast162_4/notes15.html']
 ];
 const t=(id,date,title,mode,text,takeaway,details,wiki,source,lab=null,story=null)=>({id,date,title,art:'stellar-'+mode,caption:stellarScenes[mode].caption,text,takeaway,details,wiki,source,lab,story,explorations:[]});
 export const topics=[
@@ -48,7 +50,7 @@ export const topics=[
     'Przewidywany błękitny karzeł nie jest błękitnym nadolbrzymem. Czarne karły także nie zostały dotąd zaobserwowane.',
     [['Przykład bliskiej małej gwiazdy','Proxima Centauri jest czerwonym karłem i najbliższą znaną gwiazdą poza Słońcem. Mała moc sprawia, że mimo bliskości nie widzimy jej nieuzbrojonym okiem.'],['Czy każdy czerwony karzeł ominie olbrzyma?','Nie należy traktować całego przedziału jednakowo. Najmniejsze modele mogą przejść ku helowemu białemu karłowi bez wielkiego czerwonego olbrzyma. Większe małe gwiazdy mają inne późne etapy.']], 'Czerwony_karzeł',19),
   t('slonce','Ścieżka gwiazdy podobnej do Słońca','Otoczka puchnie. Środek się zmienia.','giant',
-    ['Słońce ma około 4,6 miliarda lat, a jego cała faza ciągu głównego trwa rzędu 10 miliardów lat. Po wyczerpaniu wodoru w centrum kurczy się helowy środek, a synteza wodoru trwa w otaczającej go warstwie. Zewnętrzny gaz rozszerza się i stygnie. Powstaje czerwony olbrzym. Później w centrum hel może łączyć się w węgiel i tlen.', 'Po kolejnych zmianach i utracie gazu pozostaje gorący biały karzeł, najczęściej węglowo-tlenowy. Rozświetlona wyrzucona otoczka może tworzyć mgławicę planetarną. Nazwa jest historyczna: nie znaczy, że mgławica powstaje z planet. Słońce nie ma dość masy na zwykłą supernową z zapadnięcia jądra.'],
+    ['Słońce ma około 4,6 miliarda lat, a jego cała faza ciągu głównego trwa rzędu 10 miliardów lat. Po wyczerpaniu wodoru w centrum kurczy się helowy środek, a synteza wodoru trwa w otaczającej go warstwie. Zewnętrzny gaz rozszerza się i stygnie. Powstaje czerwony olbrzym. Jego rozległe zewnętrzne warstwy mogą być mniej gęste niż powietrze przy powierzchni Ziemi, choć środek pozostaje bardzo gęsty. Później w centrum hel może łączyć się w węgiel i tlen.', 'Po kolejnych zmianach i utracie gazu pozostaje gorący biały karzeł, najczęściej węglowo-tlenowy. Rozświetlona wyrzucona otoczka może tworzyć mgławicę planetarną. Nazwa jest historyczna: nie znaczy, że mgławica powstaje z planet. Słońce nie ma dość masy na zwykłą supernową z zapadnięcia jądra.'],
     'Rozmiar olbrzyma rośnie, choć jego masa może maleć przez utratę gazu. Promień nie jest tym samym co masa.',
     [['Co oznacza AGB?','Asymptotyczna gałąź olbrzymów to późny etap gwiazdy z gęstym środkiem i aktywnymi warstwami syntezy. Częste są pulsacje oraz silne wiatry, które pomagają usunąć otoczkę.'],['Czy widzimy takie obiekty?','Tak. Obserwujemy czerwone olbrzymy, mgławice planetarne i białe karły. Nie oglądamy jednego Słońca przez miliardy lat; porównujemy wiele gwiazd i sprawdzamy modele.']], 'Czerwony_olbrzym',1,null,'sunlife'),
   t('biale','Gorąca pozostałość wielkości planety','Biały karzeł nie jest małą zwykłą gwiazdą.','white',
@@ -149,7 +151,8 @@ export const topics=[
     [['Czy Hawking rozwiązał całą tajemnicę?','Nie. Związek czarnych dziur, promieniowania i informacji prowadzi do nadal badanych problemów. Nie przedstawiamy hipotetycznych tuneli ani podróży do innego wszechświata jako potwierdzonych następstw wpadnięcia.'],['Jak łączy się cały rozdział?','Gaz tworzy gwiazdy, reakcje zmieniają skład, grawitacja decyduje o równowadze i pozostałościach. Te same pojęcia energii, sygnału oraz czasu pomagają zrozumieć zarówno zwykłą orbitę, jak i najbardziej ekstremalne obiekty.']], 'Osobliwość',8)
 ];
 addStellarExamples(topics,sources);
-export const questions=stellarQuestions;
+addStellarObserving(topics,sources);
+export const questions=[...stellarQuestions,...observingQuestions];
 const f=(title,date,text,mode)=>[title,date,text,'stellar-'+mode];
 export const stories={
   sunlife:{title:'Droga gwiazdy podobnej do Słońca',subtitle:'9 animowanych kadrów · od obłoku do białego karła',frames:[

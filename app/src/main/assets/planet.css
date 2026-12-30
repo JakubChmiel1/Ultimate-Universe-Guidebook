@@ -1,0 +1,5 @@
+.lesson-view[data-chapter=planets] .history-hero:before{background-image:url('./illustrations/planets.svg')}
+.planet-lab .planet-play{min-height:48px;display:block;width:100%;margin:16px 0;padding:13px;border:1px solid #bba1d15e;border-radius:13px;background:linear-gradient(135deg,#59426799,#30243eaa);color:#e0d1ea;font:inherit;font-size:.8125rem}
+.planet-lab .lab-field>span{line-height:1.75}.planet-lab .lab-results>p{grid-column:1/-1}.planet-lab .lab-chips{grid-column:1/-1}.planet-lab .lab-chips button{min-height:44px;white-space:normal;line-height:1.6}.planet-density-principle{padding:18px;border-left:2px solid #b998cc77;background:#a781bf0a;line-height:1.9;color:#c6b5d2;font-size:.875rem}
+.planet-lab input:focus-visible,.planet-play:focus-visible{outline:2px solid #d5b9e8;outline-offset:3px}.planet-lab [aria-invalid=true]{outline:1px solid #d0a6a6}.high-contrast .planet-density-principle{color:#e5d7ee}
+@media(max-width:420px){.planet-lab .lab-results{grid-template-columns:1fr}.planet-lab .lab-chips{gap:7px}.planet-lab .lab-chips button{flex:1 1 43%;padding:10px 8px}}

@@ -1,5 +1,6 @@
 import {GravityPlayer} from './gravity-player.mjs';
 import {tonScale} from './stellar-examples.mjs';
+import {relativeStarlight,parallaxMas} from './stellar-observing-math.mjs';
 import {explainWords,escapeText} from './history-terms.mjs';
 import {paintScene} from './history-visuals.mjs';
 import {stellarPaths} from './stellar-paths.mjs';
@@ -16,6 +17,8 @@ const formula=text=>{
 };
 const layout=(id,title,intro,controls,extra='')=>`<section class="stellar-lab" data-stellar-lab="${id}" aria-labelledby="lab-title-${id}"><span class="eyebrow">ODKRYWAJ SAMODZIELNIE</span><h4 id="lab-title-${id}" tabindex="-1">${title}</h4><p>${explainWords(intro)}</p>${extra}<div class="lab-controls">${controls}</div><p class="lab-error" data-lab-error role="alert" hidden></p><div class="lab-results" data-lab-results aria-live="polite"></div><canvas class="lab-canvas" role="img"></canvas></section>`;
 export function stellarMarkup(id){
+  if(id==='starlight')return layout(id,'Co zmienia odbieraną jasność?','Porównujemy całą energię, we wszystkich długościach fal. Punktem odniesienia jest Słońce oglądane z odległości 10 lat świetlnych. Kolor i rozmiar rysunku są poglądowe.',number(id,'radius','Promień',1,.1,1000,'R☉')+number(id,'temperature','Temperatura widocznej warstwy',5772,2500,50000,'K')+number(id,'distance','Odległość',10,1,100000,'lat świetlnych'));
+  if(id==='parallax')return layout(id,'Dalsza gwiazda: mniejsze przesunięcie','Zmieniaj odległość. Wynik to kąt, nie czas. W idealnym modelu paralaksa jest połową maksymalnej zmiany między przeciwnymi miejscami obserwacji na orbicie Ziemi. Geometria na obrazku jest ogromnie powiększona.',number(id,'distance','Odległość do gwiazdy',10,1,100000,'lat świetlnych'));
   if(id==='tree')return `<section class="stellar-lab stellar-tree"><h4>Siedem ścieżek ewolucji</h4><p>${explainWords('M☉ oznacza masę Słońca: 1 M☉ to tyle masy, ile ma całe Słońce, a 2 M☉ — dwa razy tyle. Nie jest to jednostka rozmiaru. Wybierz ścieżkę, aby obejrzeć jej kolejne przemiany. Przedziały mas są orientacyjne.')}</p><div class="stellar-branches">${stellarPaths.map((path,i)=>`<button type="button" data-open-path="${path.id}"><strong><span>${i+1}.</span> ${escapeText(path.title)}</strong><span>${escapeText(path.mass)}</span><span class="path-card-action">Otwórz podrozdział <b aria-hidden="true">↗</b></span></button>`).join('')}</div></section>`;
   if(id==='hr')return layout(id,'Znajdź obiekt na diagramie','Zmiana temperatury nie mówi sama, jak duża jest moc. Porównaj charakterystyczne miejsca na tej samej mapie.',chips([['sun','Słońce'],['dwarf','Mały karzeł'],['giant','Olbrzym'],['white','Biały karzeł']],'sun'));
   if(id==='density')return layout(id,'Masa w rozmiarze miasta','Liczymy średnią gęstość kuli z podanej masy i promienia. Nie rozstrzygamy, czy taka gwiazda jest stabilna.',number(id,'mass','Masa',1.4,.1,3,'M☉')+number(id,'radius','Promień',12,5,50,'km'),formula('ρ̄ = M / (4πR³/3)'));
@@ -63,6 +66,13 @@ export class StellarLabs{
     if(changed&&['radius','signals'].includes(id))state.choice='';
     try{
       if(id==='hr'){mode='stellar-hr';options.hrkind=state.choice;html=note('To charakterystyczne przykłady, nie katalog zmierzonych pozycji wszystkich gwiazd.');}
+      else if(id==='starlight'){
+        const radius=get('radius'),temperature=get('temperature'),distance=get('distance'),v=relativeStarlight(radius,temperature,distance);
+        html=result('luminosity','Całkowita moc względem Słońca',v.luminosity,'×')+result('received','Odebrana energia względem Słońca z 10 lat świetlnych',v.received,'×')+note('Model sferycznej emisji cieplnej, bez pyłu i innych przeszkód. Nie jest przewidywaniem jasności wyłącznie w świetle widzialnym ani modelem stabilności dowolnie zadanej gwiazdy.');mode='stellar-star-brightness';options={radius,temperature,distance,received:v.received};
+      }
+      else if(id==='parallax'){
+        const distance=get('distance'),p=parallaxMas(distance);html=result('parallax','Roczna paralaksa',p,'milisekund łuku')+result('full-shift','Zmiana między przeciwnymi miejscami',2*p,'milisekund łuku')+note('Jedna milisekunda łuku to 1/1000 sekundy łuku, a sekunda łuku to 1/3600 stopnia. To model geometryczny: niepewność pomiaru, ruch gwiazdy i towarzysze nie są tu obliczane.');mode='stellar-star-parallax';options={distance,parallax:p};
+      }
       else if(id==='density'){
         const m=get('mass')*MSUN,r=get('radius')*1000,d=density(m,r);html=result('density','Średnia gęstość',d.rho,'',quantity(densityUnit(d.rho)))+result('spoon','Masa w objętości 5 ml',d.teaspoonKg,'',quantity(massUnit(d.teaspoonKg)))+note(d.insideHorizon?'Podany promień leży w promieniu Schwarzschilda tej masy. Nie opisujemy tak zwykłej stabilnej gwiazdy neutronowej.':'To średnia całej kuli. Nie jest gęstością każdej warstwy ani prognozą stabilności z TOV.');mode='stellar-neutron';
       }

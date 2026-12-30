@@ -1,10 +1,14 @@
 import { structureTerms } from './structure-terms.mjs';
 import { cosmicTerms } from './cosmic-terms.mjs';
 import { stellarTerms } from './stellar-terms.mjs';
+import { planetTerms } from './planet-terms.mjs';
+import {observingTerms} from './stellar-observing-terms.mjs';
 // Definitions are deliberately short. Related entries can be opened without
 // leaving the lesson, including from another definition or a quiz explanation.
 const term=(id,title,pattern,meaning,example,related=[])=>({id,title,pattern,meaning,example,related});
 export const terms=[
+  ...observingTerms,
+  ...planetTerms,
   ...stellarTerms,
   ...cosmicTerms,
   ...structureTerms,
@@ -66,7 +70,7 @@ export const terms=[
   term('quantum','Opis kwantowy','kwantow[\\p{L}]*|prawdopodobieństw[\\p{L}]*','W opisie bardzo małych składników świata często przewidujemy szansę wyniku pomiaru, zamiast rysować jedną pewną drogę ruchu. Taką szansę nazywamy prawdopodobieństwem.','Okrąg wokół jądra w naszej animacji oznacza związanie elektronu. Nie twierdzimy, że elektron biegnie po nim jak planeta po torze.',['electron','nucleus']),
   term('observable','Obserwowalny wszechświat','obserwowaln[\\p{L}]*','Część kosmosu, z której sygnały, w tym światło, mogły do nas dotrzeć. Wszechświat może rozciągać się dalej, niż potrafimy obecnie zobaczyć.','Granica tego, co obserwujemy, nie oznacza ściany na końcu całej przestrzeni.',['universe','photon']),
   term('telescope','Teleskop i detektor','teleskop[\\p{L}]*|detektor[\\p{L}]*','Teleskop zbiera promieniowanie z odległych obiektów. Detektor jest częścią urządzenia, która je rejestruje i zamienia na sygnał możliwy do zbadania.','Nie każdy teleskop patrzy w świetle widzialnym. Niektóre mierzą podczerwień albo mikrofale.',['radiation','infrared','microwave']),
-  term('spectrum','Widmo','widm[\\p{L}]*','Opis tego, ile promieniowania przypada na poszczególne długości fal. Dla widzialnego światła można je porównać do rozłożenia światła na kolory.','Analiza widma pozwala badać temperaturę i skład odległego obiektu bez pobierania z niego próbki.',['radiation','wavelength','temperature']),
+  term('spectrum','Widmo','widm[\\p{L}]*','Opis tego, ile promieniowania przypada na poszczególne długości fal. Dla widzialnego światła można je porównać do rozłożenia światła na kolory. Ciemniejsze linie mogą wskazywać fale pochłonięte przez atomy lub cząsteczki.','Porównanie linii z pomiarami laboratoryjnymi pomaga rozpoznać skład zewnętrznych warstw gwiazdy. Dodatkowe zmiany podczas tranzytu mogą zdradzić atmosferę planety.',['radiation','wavelength','temperature','atom','transit']),
   term('orbit','Orbita','orbit[\\p{L}]*','Droga obiektu poruszającego się wokół innego pod wpływem grawitacji. Ziemia obiega Słońce po orbicie.','Rysunek elektronu wokół jądra nie przedstawia takiej samej drogi. Dla elektronu potrzebny jest opis kwantowy.',['gravity','electron','nucleus','quantum']),
   term('heavy-elements','Węgiel, tlen, żelazo i złoto','węgl[\\p{L}]*|tlen[\\p{L}]*|żelaz[\\p{L}]*|złot[\\p{L}]*','To różne pierwiastki: węgiel jest ważnym budulcem organizmów, tlen składnikiem powietrza potrzebnym nam do oddychania, a żelazo i złoto to znane metale. Ich jądra mają więcej protonów niż wodór i hel.','Gdy rozdział mówi o cięższych pierwiastkach, chodzi o składniki takie jak te. Nie powstały one w dużych ilościach w pierwszych minutach kosmosu.',['element','nucleus','proton','hydrogen','helium']),
   term('missions','COBE, WMAP i Planck','COBE|WMAP|Planck[\\p{L}]*','Nazwy kosmicznych misji, które za pomocą urządzeń pomiarowych badały stare promieniowanie wypełniające kosmos. To nazwy projektów i satelitów, a nie rodzaje cząstek.','Ich pomiary pomagają tworzyć naukowe mapy CMB. Nasze animacje są ilustracjami, a nie kopiami tych danych.',['cmb','telescope']),

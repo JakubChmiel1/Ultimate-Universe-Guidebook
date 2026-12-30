@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
                         host == "humanorigins.si.edu" || host == "play.inaf.it" || host == "www.nhm.ac.uk" ||
                         host == "www.einstein-online.info" || host == "online.kitp.ucsb.edu" || host == "esahubble.org" ||
                         host == "chandra.cfa.harvard.edu" || host == "authors.library.caltech.edu" || host == "openstax.org" ||
-                        host == "ligo.org"
+                        host == "www.astronomy.ohio-state.edu" || host == "ligo.org" || host == "www.mpia.de" || host == "www.hq.eso.org" || host == "www.eso.org" || host == "hackanexoplanet.esa.int"
                     if (request.isForMainFrame && uri.scheme == "https" && referenceHost) {
                         try { startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)) }
                         catch (_: ActivityNotFoundException) {

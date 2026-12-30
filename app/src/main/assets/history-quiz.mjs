@@ -25,7 +25,7 @@ export function readBest(storage,recordKey=key,total=questions.length){
   try{
     const record=JSON.parse((storage??globalThis.localStorage).getItem(recordKey));
     // Keep supported previous records when questions are added or removed.
-    const legacyTotals=recordKey==='universe-stars-best-v1'?[72,80,83]:[32];
+    const legacyTotals=recordKey==='universe-stars-best-v1'?[72,80,82,83]:[32];
     return (record?.total===total||legacyTotals.includes(record?.total))&&Number.isInteger(record.correct)&&record.correct>=0&&record.correct<=record.total?record:null;
   }catch{return null;}
 }

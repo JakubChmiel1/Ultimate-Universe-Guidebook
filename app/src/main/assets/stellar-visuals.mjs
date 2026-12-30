@@ -1,5 +1,6 @@
 import {paintGravity} from './gravity-visuals.mjs';
 import {paintStellarExample} from './stellar-example-visuals.mjs';
+import {paintObserving} from './stellar-observing-visuals.mjs';
 import {paintStellarInterior} from './stellar-interiors.mjs';
 // Original Canvas artwork. All trajectories, cutaways and textures are schematic.
 import {paintStellarLife} from './stellar-life-visuals.mjs';
@@ -50,6 +51,7 @@ export function paintStellar(c,mode,t,{dot,ring,line,glow},options={}){
   };
   const gravity=()=>paintGravity(c,t,options,{line,dot,glow,star});
   const id=mode.replace(/^stellar-/,'');
+  if(paintObserving(c,id,t,{star,dot,ring,line,glow,label},options))return;
   if(paintStellarExample(c,id,t,{dot,ring,line,glow,black,label}))return;
   if(id==='life'&&options.view==='inside'){paintStellarInterior(c,t,options,{star,black,cloud,label,arrow,dot,line,glow,ring});return;}
   if(id==='life'){paintStellarLife(c,t,options,{star,black,cloud,label,arrow,dot,line,glow,ring});return;}
