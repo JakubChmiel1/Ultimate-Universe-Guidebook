@@ -53,7 +53,7 @@ test('solar comics retain every frame and topic-appropriate observations, includ
  test.setTimeout(60000);await page.emulateMedia({reducedMotion:'reduce'});await open(page);
  for(const[id,story]of Object.entries(stories)){await page.locator(`[data-story="${id}"]`).click();for(let i=0;i<9;i++){await expect(page.locator('#comic-count')).toHaveText(`Kadr ${i+1} z 9`);await expect(page.locator('#comic-frame-title')).toHaveText(story.frames[i][0]);if(i<8)await page.locator('#comic-next').click();}await page.locator('#comic-replay').click();await page.evaluate(()=>window.universeGuide.back());}
  for(const[id,photo]of [['ksiezyce','europa'],['planetoidy','ceres'],['komety','neowise'],['merkur','mercury']]){await page.locator('#epoch-'+id+'>[data-observations]').click();await expect(page.locator('#observation-image')).toHaveAttribute('src','./observations/'+photo+'.jpg');await expect.poll(()=>page.locator('#observation-image').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);await page.evaluate(()=>window.universeGuide.back());}
- await page.locator('#epoch-spadanie>[data-observations]').click();await expect(page.locator('#observation-image')).not.toBeVisible();await expect(page.locator('#observation-note')).toContainText('niezniszczalnego');
+ await expect(page.locator('#epoch-spadanie>[data-observations]')).toHaveCount(0);await expect(page.locator('#observation-dialog')).not.toBeVisible();
 });
 
 test('solar quiz can restart at question eight and stores only its own best score',async({page})=>{

@@ -106,4 +106,15 @@ await wrap('solar-system', 'Słońce, osiem planet, orbity i pas planetoid', sun
 const land = `<path d="m155 46-13 8-2 8-10 3-4 14 8 8 6 1 3 9 10 5 7 11 8 2 4-9-6-10-10-8-3-10 8-7 10-1 6-7-3-8-10-3-3-10Zm28 4 11-2 9 6 13-1 9 5-2 7-14 3-2 8-10 3-6 7-8-6 4-10-9-5-3-8Zm-1 42 13-8 13 3 7 12-2 10-7 10-3 15-9 10-7-7 1-13-7-10-6-10Zm33-29 17-5 18 7 15 13-4 8-12-1-3 8-10-1-9 7-8-12-14-6Zm26 57 11-5 14 7 5 10-8 7-17-1-8-8Z"/>`;
 let earth = `<circle cx="202" cy="99" r="76" fill="url(#earth-aura)"/><circle cx="202" cy="99" r="65" fill="url(#ocean)"/><g clip-path="url(#earth-clip)"><g fill="#789e9b" opacity=".85">${land}</g><g fill="none" stroke="#b3c0ab" stroke-width=".65" opacity=".4">${land}</g><path d="M159 45c16-16 64-12 83 1l-14 5-21-3-22 4Z" fill="#d5e0dc" opacity=".65"/><g stroke="#e3e3e7" stroke-linecap="round"><path d="M145 73c13-9 29-8 45-3s36 5 48-5M148 79c13-7 22-4 33-1M170 112c13-5 17 6 30 7s28-8 48-1M155 132c18 12 50 9 66 4M216 96c20-5 35 6 50-1" stroke-width="3" opacity=".32"/><path d="M151 62c10-4 21-4 30-1M197 81c13-1 21-7 31-5M166 123c11 7 18 7 29 5M211 147c19-1 32-10 42-10" stroke-width="1.4" opacity=".65"/></g><circle cx="202" cy="99" r="66" fill="url(#night)"/></g><circle cx="202" cy="99" r="65" stroke="#a6cedb" stroke-opacity=".55" stroke-width=".9"/><path d="M147 66a64 64 0 0 1 62-30" stroke="#c2dfe8" stroke-opacity=".8" stroke-width="1.5"/>`;
 await wrap('earth', 'Ziemia z kontynentami, oceanami, atmosferą i pasmami chmur', `<clipPath id="earth-clip"><circle cx="202" cy="99" r="65"/></clipPath>` + gradient('ocean', [['0','#94bbcb'],['.25','#557f9d'],['.65','#294a68'],['1','#15263f']], 'cx="25%" cy="22%" r="85%"') + gradient('night', [['0','#080e21',0],['.55','#080e21',0],['1','#080e21',.85]], 'cx="20%" cy="25%" r="85%"') + gradient('earth-aura', [['0','#82b0c7',.3],['.83','#82b0c7',.15],['1','#82b0c7',0]]), earth);
-console.log('Created seven chapter illustrations.');
+// A quiet, spacious future: symbolic galaxies, not one predicted cosmic ending.
+let future = `<ellipse cx="214" cy="88" rx="99" ry="70" fill="url(#future-glow)"/><g stroke="#aaa0c8" stroke-opacity=".15"><ellipse cx="213" cy="88" rx="70" ry="39" transform="rotate(-17 213 88)"/><ellipse cx="213" cy="88" rx="96" ry="55" transform="rotate(-17 213 88)"/></g>`;
+for (const [cx, cy, radius, opacity] of [[214, 87, 43, .9], [116, 128, 18, .5], [289, 40, 10, .3]]) {
+  future += `<g transform="translate(${cx} ${cy}) rotate(-18) scale(1 .52)" opacity="${opacity}">`;
+  for (let arm = 0; arm < 3; arm++) for (let i = 0; i < 53; i++) {
+    const r = 5 + i / 52 * radius, a = arm * Math.PI * 2 / 3 + Math.log(r / 5) * 1.4;
+    future += dot(Math.cos(a) * r + (random() - .5) * 3, Math.sin(a) * r + (random() - .5) * 3, .35 + random() * .55, i % 4 ? '#b7a9ce' : '#d9bfa5', .2 + random() * .48);
+  }
+  future += `<circle r="15" fill="url(#light)"/>${dot(0, 0, 1.8, '#dbc7b2')}</g>`;
+}
+await wrap('future', 'Galaktyki na tle rozległej ciemnej przestrzeni', gradient('future-glow', [['0','#9b8cb5',.2],['1','#6c6388',0]]), future);
+console.log('Created eight chapter illustrations.');

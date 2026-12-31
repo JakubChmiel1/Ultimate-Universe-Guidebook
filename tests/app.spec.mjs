@@ -31,17 +31,17 @@ test('mobile, tablet and landscape layouts remain usable with enlarged text', as
     expect(fits, `${width}x${height}: page overflow`).toBe(true); expect(errors).toEqual([]);
     await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Rozdziały', exact: true })).toBeVisible();
-    await expect(page.locator('.chapter-card')).toHaveCount(7);
+    await expect(page.locator('.chapter-card')).toHaveCount(8);
     await page.locator('.chapter-illustration').evaluateAll(images => Promise.all(images.map(image => image.decode())));
     expect(await page.locator('#chapter-scroll').evaluate(el => el.scrollWidth <= el.clientWidth + 1), `${width}x${height}: chapter overflow`).toBe(true);
     await page.getByRole('button', { name: 'Otwórz nawigację', exact: true }).click();
     await expect.poll(() => page.locator('#navigation-dialog').evaluate(el => {
       const rect = el.getBoundingClientRect(); return rect.left >= 0 && rect.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
     }), { message:`${width}x${height}: navigation overflow` }).toBe(true);
-    await page.getByRole('button', { name: '7 Planeta Ziemia', exact: true }).click();
+    await page.getByRole('button', { name: '8 Przyszłość Wszechświata', exact: true }).click();
     await expect(page.locator('#navigation-dialog')).toBeHidden();
-    await expect(page.locator('#planeta-ziemia')).toBeFocused();
-    await expect(page.locator('#planeta-ziemia')).toBeInViewport({ ratio: .75 });
+    await expect(page.locator('#przyszlosc-wszechswiata')).toBeFocused();
+    await expect(page.locator('#przyszlosc-wszechswiata')).toBeInViewport({ ratio: .75 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await context.close();
   }
@@ -54,7 +54,7 @@ test('chapter navigation, bottom fade and draggable scroll rail stay in sync', a
   await page.getByRole('button', { name:'Start', exact:true }).click();
   const scroller = page.locator('#chapter-scroll');
   const rail = page.getByRole('scrollbar', { name:'Przewijanie działów' });
-  await expect(page.locator('.chapter-card h3')).toHaveText(['Historia wszechświata','Struktura wszechświata','Ewolucja gwiazd','Powstawanie planet','Droga Mleczna','Układ Słoneczny','Planeta Ziemia']);
+  await expect(page.locator('.chapter-card h3')).toHaveText(['Historia wszechświata','Struktura wszechświata','Ewolucja gwiazd','Powstawanie planet','Droga Mleczna','Układ Słoneczny','Planeta Ziemia','Przyszłość Wszechświata']);
   await expect(rail).toBeVisible();
   expect(await scroller.evaluate(el => getComputedStyle(el).maskImage)).toContain('rgba(0, 0, 0, 0)');
   await rail.focus(); await page.keyboard.press('PageDown'); await expect.poll(() => scroller.evaluate(el => el.scrollTop)).toBeGreaterThan(100);
@@ -68,7 +68,7 @@ test('chapter navigation, bottom fade and draggable scroll rail stay in sync', a
   await page.mouse.move(thumb.x + thumb.width / 2, track.y + track.height + thumb.height, { steps:8 }); await page.mouse.up();
   await expect(rail).toHaveAttribute('aria-valuenow','100');
   await page.getByRole('button', { name:'Otwórz nawigację', exact:true }).click();
-  await expect(page.locator('[data-section="planeta-ziemia"]')).toHaveAttribute('aria-current','location');
+  await expect(page.locator('[data-section="przyszlosc-wszechswiata"]')).toHaveAttribute('aria-current','location');
   await page.getByRole('button', { name:'1 Historia wszechświata', exact:true }).click();
   await expect(page.locator('#historia-wszechswiata')).toBeFocused();
   await expect(page.locator('#historia-wszechswiata')).toBeInViewport({ ratio:1 });

@@ -55,9 +55,9 @@ class MainActivity : ComponentActivity() {
                     val host = uri.host.orEmpty().lowercase()
                     val referenceHost = host.endsWith(".wikipedia.org") || host == "wikipedia.org" ||
                         host.endsWith(".nasa.gov") || host.endsWith(".esa.int") || host == "home.cern" || host == "arxiv.org" ||
-                        host == "humanorigins.si.edu" || host == "play.inaf.it" || host == "www.nhm.ac.uk" ||
+                        host == "newscenter.lbl.gov" || host == "www-sk.icrr.u-tokyo.ac.jp" || host == "cerncourier.com" || host == "humanorigins.si.edu" || host == "play.inaf.it" || host == "www.nhm.ac.uk" ||
                         host == "www.einstein-online.info" || host == "online.kitp.ucsb.edu" || host == "esahubble.org" ||
-                        host == "chandra.cfa.harvard.edu" || host == "authors.library.caltech.edu" || host == "www.caltech.edu" || host == "www.ox.ac.uk" || host == "openstax.org" ||
+                        host == "chandra.cfa.harvard.edu" || host == "authors.library.caltech.edu" || host == "www.caltech.edu" || host == "www.ox.ac.uk" || host == "pubs.usgs.gov" || host == "news.uchicago.edu" || host == "openstax.org" ||
                         host == "www.astronomy.ohio-state.edu" || host == "ligo.org" || host == "www.mpia.de" || host == "www.hq.eso.org" || host == "www.eso.org" || host == "hackanexoplanet.esa.int" || host == "commons.wikimedia.org" || host == "creativecommons.org"
                     if (request.isForMainFrame && uri.scheme == "https" && referenceHost) {
                         try { startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)) }

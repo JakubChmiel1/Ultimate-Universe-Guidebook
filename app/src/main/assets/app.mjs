@@ -93,7 +93,7 @@ document.querySelectorAll('[data-close]').forEach(button => button.addEventListe
 document.querySelectorAll('.exit-open').forEach(button => button.addEventListener('click', () => openDialog('exit-dialog')));
 $('#start-button').addEventListener('click', () => setScene('explore'));
 $('.home-back').addEventListener('click', () => setScene('home'));
-for(const [id,cardId,label]of [['history','historia-wszechswiata','Otwórz rozdział 1: Historia wszechświata'],['structure','struktura-wszechswiata','Otwórz rozdział 2: Struktura wszechświata'],['stars','ewolucja-gwiazd','Otwórz rozdział 3: Ewolucja gwiazd'],['planets','powstawanie-planet','Otwórz rozdział 4: Powstawanie planet'],['galaxy','droga-mleczna','Otwórz rozdział 5: Droga Mleczna'],['solar','uklad-sloneczny','Otwórz rozdział 6: Układ Słoneczny']]){
+for(const [id,cardId,label]of [['history','historia-wszechswiata','Otwórz rozdział 1: Historia wszechświata'],['structure','struktura-wszechswiata','Otwórz rozdział 2: Struktura wszechświata'],['stars','ewolucja-gwiazd','Otwórz rozdział 3: Ewolucja gwiazd'],['planets','powstawanie-planet','Otwórz rozdział 4: Powstawanie planet'],['galaxy','droga-mleczna','Otwórz rozdział 5: Droga Mleczna'],['solar','uklad-sloneczny','Otwórz rozdział 6: Układ Słoneczny'],['earth','planeta-ziemia','Otwórz rozdział 7: Planeta Ziemia'],['future','przyszlosc-wszechswiata','Otwórz rozdział 8: Przyszłość Wszechświata']]){
   const card=$(`#${cardId}`);card.setAttribute('role','button');card.tabIndex=0;card.removeAttribute('aria-labelledby');card.setAttribute('aria-label',label);
   const open=()=>{lesson.selectChapter(id);setScene('lesson');};
   card.addEventListener('click',open);

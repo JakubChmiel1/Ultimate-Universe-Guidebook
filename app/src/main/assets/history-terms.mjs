@@ -5,10 +5,14 @@ import { planetTerms } from './planet-terms.mjs';
 import {observingTerms} from './stellar-observing-terms.mjs';
 import {galaxyTerms} from './galaxy-terms.mjs';
 import {solarTerms} from './solar-terms.mjs';
+import {earthTerms} from './earth-terms.mjs';
 // Definitions are deliberately short. Related entries can be opened without
 // leaving the lesson, including from another definition or a quiz explanation.
 const term=(id,title,pattern,meaning,example,related=[])=>({id,title,pattern,meaning,example,related});
+import {futureTerms} from './future-terms.mjs';
 export const terms=[
+  ...futureTerms,
+  ...earthTerms,
   ...solarTerms,
   ...galaxyTerms,
   ...observingTerms,

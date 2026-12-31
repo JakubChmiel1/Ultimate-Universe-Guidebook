@@ -4,7 +4,11 @@ import { stellarStages } from './stellar-scenes.mjs';
 import { planetStages } from './planet-scenes.mjs';
 import {galaxyStages} from './galaxy-scenes.mjs';
 import {solarStages} from './solar-scenes.mjs';
+import {earthStages} from './earth-scenes.mjs';
+import {futureStages} from './future-scenes.mjs';
 export const stages={
+  ...futureStages,
+  ...earthStages,
   ...solarStages,
   ...galaxyStages,
   ...planetStages,

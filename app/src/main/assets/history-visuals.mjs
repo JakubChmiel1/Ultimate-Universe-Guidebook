@@ -4,6 +4,8 @@ import { paintStellar } from './stellar-visuals.mjs';
 import { paintPlanet } from './planet-visuals.mjs';
 import {paintGalaxy} from './galaxy-visuals.mjs';
 import {paintSolar} from './solar-visuals.mjs';
+import {paintEarth} from './earth-visuals.mjs';
+import {paintFuture} from './future-visuals.mjs';
 // Original procedural illustrations, shared by the lesson and its comic panels.
 // Positions, colours, sizes and timing are illustrative, not physical simulations.
 const tau = Math.PI * 2;
@@ -47,6 +49,8 @@ export function paintScene(canvas, mode, progress = 1, options = {}) {
   };
   for(let i=0;i<42;i++) dot(random(i)*400,random(i+100)*240,.3+random(i+200)*.6,'#cac0de',.12+random(i+300)*.3);
   const t = Math.max(0,Math.min(1,progress));
+  if(mode.startsWith('future-')){paintFuture(c,mode,t,{dot,ring,line,glow},options);return;}
+  if(mode.startsWith('earth-')){paintEarth(c,mode,t,{dot,ring,line,glow},options);return;}
   if(mode.startsWith('solar-')){paintSolar(c,mode,t,{dot,ring,line,glow},options);return;}
   if(mode.startsWith('galaxy-')){paintGalaxy(c,mode,t,{dot,ring,line,glow});return;}
   if(mode.startsWith('planet-')){paintPlanet(c,mode,t,{dot,ring,line,glow},options);return;}

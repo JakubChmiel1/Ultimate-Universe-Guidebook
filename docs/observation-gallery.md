@@ -1,8 +1,8 @@
 # Galerie obserwacji
 
-Wersja 0.1.39 dodaje we wszystkich sześciu gotowych rozdziałach galerie przy tematach, rozwinięciach i komiksach oraz we wszystkich etapach siedmiu ścieżek ewolucji gwiazd. Wybrane hasła słownika także prowadzą do galerii. Galerie zawierają 69 oryginalnych plików obserwacyjne (około 13,14 MB), dołączonych do APK i działających bez internetu. Obrazy wczytują się dopiero po otwarciu galerii; nie ma zewnętrznych usług ani śledzenia.
+Wersja 0.1.42 udostępnia w ośmiu gotowych rozdziałach galerie przy tematach, rozwinięciach, komiksach i etapach ewolucji gwiazd, dla których istnieją adekwatne zdjęcia. Wybrane hasła słownika także prowadzą do galerii. Galerie zawierają 78 oryginalnych plików obserwacyjnych (około 13,93 MB), dołączonych do APK i działających bez internetu. Obrazy wczytują się dopiero po otwarciu galerii; nie ma zewnętrznych usług ani śledzenia.
 
-Zachowano autorskie animacje objaśniające procesy. Galerie to dodatkowy, osobno oznaczony dostęp do obserwacji. Opis związku obrazu z tematem jest widoczny przed zdjęciem. Przy braku adekwatnego obrazu przycisk prowadzi do wyjaśnienia bez miniatur, fotografii zastępczej i przycisków przewijania. Są miniatury, poprzedni/następny, strzałki klawiatury, gest poziomy i powiększenie 2× z przewijaniem. Systemowy powrót i Escape zamykają galerię oraz przywracają miejsce wywołania. Otwarcie wstrzymuje animacje, nie kasuje testu ani pozycji rozdziału.
+Zachowano autorskie animacje objaśniające procesy. Galerie to dodatkowy, osobno oznaczony dostęp do obserwacji. Opis związku obrazu z tematem jest widoczny przed zdjęciem. Gdy brak adekwatnego obrazu, przycisk galerii nie jest wyświetlany. Dotyczy to tematów, słownika, komiksów i etapów ewolucji gwiazd. Są miniatury, poprzedni/następny, strzałki klawiatury, gest poziomy i powiększenie 2× z przewijaniem. Systemowy powrót i Escape zamykają galerię oraz przywracają miejsce wywołania. Otwarcie wstrzymuje animacje, nie kasuje testu ani pozycji rozdziału.
 
 ## Rzetelne podpisy
 
@@ -12,7 +12,7 @@ Zachowano autorskie animacje objaśniające procesy. Galerie to dodatkowy, osobn
 - Włókno kosmicznej sieci: obserwacje VLT/MUSE na tle danych Hubble’a, nie symulacja. Nie jest mapą całej Laniakei ani pustki w Wolarzu.
 - Bąble Fermiego: mapa pomiarów gamma z NASA SVS 12102, nie popularna ilustracja galaktyki oglądanej z zewnątrz. Pominięty pas płaszczyzny nie jest fizycznym murem.
 - TRAPPIST-1: rzeczywiste pomiary tranzytu; bez wymyślonych powierzchni planet. Bezpośrednio obrazowany układ 2M1207 to inny, wyraźnie podpisany obiekt.
-- Dyski, globy i mgławice mogą być mozaikami obserwacji, a kolory mogą być umowne. Każdy obraz ma opis pasma lub rodzaju danych. Wnętrza gwiazd, czarne i przyszłe błękitne karły, quasi-gwiazdy, osobliwości, promieniowanie Hawkinga i przyszłe zdarzenia nie otrzymują fałszywych „fotografii”. Galeria wyjaśnia brak takiego zdjęcia, bez podstawiania obrazów innych procesów.
+- Dyski, globy i mgławice mogą być mozaikami obserwacji, a kolory mogą być umowne. Każdy obraz ma opis pasma lub rodzaju danych. Wnętrza gwiazd, czarne i przyszłe błękitne karły, quasi-gwiazdy, osobliwości, promieniowanie Hawkinga i przyszłe zdarzenia nie otrzymują fałszywych „fotografii”. Przy takich tematach nie ma przycisku galerii ani zastępczych obrazów innych procesów.
 - Zderzenia galaktyk: uzupełniono opis, komiks i objaśnienie odpowiedzi. Ogromne odstępy pozwalają na spotkanie bez żadnego bezpośredniego zderzenia gwiazd; nie jest to gwarancja w każdym, zwłaszcza gęstym układzie. Oddziaływanie grawitacyjne i gazowe nadal przebudowuje galaktyki. [NASA — galaxies](https://imagine.gsfc.nasa.gov/science/objects/galaxies1.html), [NASA — NGC 6240](https://apod.nasa.gov/apod/ap951228.html).
 
 ## Pochodzenie, autorzy i wykorzystanie
@@ -37,3 +37,7 @@ Usunięto mylące zastępniki: białego karła przy czarnym lub przyszłym błę
 ## Rozdział 6
 
 Dodano rzeczywiste fotografie Europy (PIA19048), Enceladusa (PIA17202), atmosfery Tytana (PIA06122), krateru Occator na Ceres (PIA20350) i komety NEOWISE z ISS (NHQ202007180001). Podpisy odróżniają powierzchnie od modelowych oceanów, a ślad ISS od ogona komety. Obrazy nie przedstawiają wnętrz planet ani narodzin naszego układu. Importer przyjmuje opcjonalne ID, aby dopisywać obserwacje bez pobierania niezmienionych plików.
+
+## Rozdział 7
+
+Dziewięć nowych fotografii NASA obejmuje zorzę, zachód nad brzegiem Ziemi, ISS, smugę startującego Atlantisa, próbkę skały Apollo 17, zaćmienie Księżyca, Earthrise z Apollo 8, erupcję Sarychev Peak i teleskop Hubble’a. Każdy materiał ma osobny podpis, źródło i autorstwo w katalogu. Zaćmienie nie jest podpisane jako zwykła faza, a fotografia zorzy nie jest obrazem geodynama. Przy wnętrzu, falach sejsmicznych, ucieczce i powrocie bez odpowiedniego zdjęcia zachowano wyjaśnienie zamiast fotografii zastępczej.
