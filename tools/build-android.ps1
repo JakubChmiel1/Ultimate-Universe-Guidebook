@@ -2,6 +2,10 @@ param([switch]$Bundle)
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $taskRoot
+& node 'tools/prepare-english.mjs'
+if ($LASTEXITCODE -ne 0) { throw 'Nie udało się przygotować angielskiego słownika.' }
+& node 'tools/localization.mjs' build
+if ($LASTEXITCODE -ne 0) { throw 'Nie udało się zbudować angielskiej wersji.' }
 if (-not $env:JAVA_HOME -or -not (Test-Path -LiteralPath "$env:JAVA_HOME/bin/javac.exe")) {
     $taskJdk=Get-ChildItem -LiteralPath 'C:/Program Files/Eclipse Adoptium' -Directory | Where-Object Name -Like 'jdk-17*' | Select-Object -First 1
     if (-not $taskJdk) { throw 'Ustaw JAVA_HOME na JDK 17.' }

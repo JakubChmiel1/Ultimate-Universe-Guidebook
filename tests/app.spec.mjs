@@ -80,7 +80,7 @@ test('chapter navigation, bottom fade and draggable scroll rail stay in sync', a
   await expect(page.locator('#navigation-open')).toHaveAttribute('aria-expanded','false');
 });
 
-test('only five settings remain, persist and support keyboard dismissal', async ({ page }) => {
+test('settings and language selection persist and support keyboard dismissal', async ({ page }) => {
   await page.goto('/');
   const open = page.getByRole('button', { name: 'Otwórz ustawienia', exact: true }); await open.click();
   await page.getByRole('switch', { name: 'Muzyka w tle' }).click();
@@ -96,7 +96,7 @@ test('only five settings remain, persist and support keyboard dismissal', async 
   const settings = page.locator('#settings-dialog');
   await expect(settings.getByRole('switch')).toHaveCount(3);
   await expect(settings.getByRole('slider')).toHaveCount(2);
-  await expect(settings.getByRole('button')).toHaveCount(2);
+  await expect(settings.getByRole('button')).toHaveCount(4);
   await page.keyboard.press('Escape'); await expect(page.locator('#settings-dialog')).toBeHidden(); await expect(open).toBeFocused();
 });
 

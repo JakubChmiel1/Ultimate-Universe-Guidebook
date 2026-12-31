@@ -1,9 +1,10 @@
+import {wikiUrl} from './language.mjs';
 import {observationButton} from './observation-gallery.mjs';
 import {explanationPanels} from './stellar-explanation-ui.mjs';
 import {stageExplanations} from './stellar-explanations.mjs';
 import {ComicAnimator} from './history-visuals.mjs';
 import {explainWords,escapeText} from './history-terms.mjs';
-const wiki='https://pl.wikipedia.org/wiki/Ewolucja_gwiazd';
+const wiki=wikiUrl('Ewolucja_gwiazd');
 const pathReferences=path=>path.id==='pair'?[['Chandra · mechanizm niestabilności par','https://chandra.cfa.harvard.edu/xray_sources/supernovas.html'],['Badania · eksplozja wywołana niestabilnością par','https://authors.library.caltech.edu/records/c0tcg-vmh94']]:path.id==='red'?[['Badania · przyszłość małych gwiazd','https://arxiv.org/abs/astro-ph/9701131'],['ESA/Hubble · chłodzenie białych karłów','https://esahubble.org/wordbank/white-dwarf/']]:path.id==='brown'?[['NASA · chłodzenie brązowych karłów','https://www.nasa.gov/missions/hubble/an-accidental-discovery-hints-at-a-hidden-population-of-cosmic-objects/']]:[['NASA · przemiany gwiazd','https://science.nasa.gov/universe/stars/']];
 const forceLegend=kind=>['nebula','pair','sn-neutron','sn-hole','hole'].includes(kind)?'':'<li class="force-in">Różowe strzałki: grawitacyjne ściskanie.</li><li class="force-out">Niebieskie strzałki: podparcie przez ciśnienie.</li>';
 const phaseText=(step,view)=>view==='inside'?step.lesson.insidePhases:step.phases;

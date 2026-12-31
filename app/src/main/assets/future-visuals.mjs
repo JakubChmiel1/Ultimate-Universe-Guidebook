@@ -41,7 +41,7 @@ export function paintFuture(c,mode,t,{dot,ring,line,glow}){
  }else if(id==='ostatnie-gwiazdy'){
   for(let i=0;i<30;i++){const x=60+random(i)*135,y=56+random(i+50)*100;glow(x,y,19,'159,132,182',.045*(1-t));dot(x,y,.8,'#b6a1c9',.6*(1-t));}for(let i=0;i<7;i++)star(238+random(i)*94,65+random(i+20)*100,3+random(i)*5,'#d5bb9c',.85-t*.6);arrow(173,112,218,112);label('maleje dostępny zimny gaz',200,219,15);
  }else if(id==='pozostalosci'){
-  star(70,99,20,'#b0c1d5',1-t*.8);sphere(161,99,21,'#8e756d',.03);sphere(252,99,9,'#a5bbc9',.05);hole(340,99,18);[['karzeł',70],['planeta',161],['gwiazda',252],['czarna',340]].forEach(([s,x])=>label(s,x,163,13));label('neutronowa',252,182,12);label('dziura',340,182,12);label('osobne skale rozmiaru',200,222,14);
+  star(70,99,20,'#b0c1d5',1-t*.8);sphere(161,99,21,'#8e756d',.03);sphere(252,99,9,'#a5bbc9',.05);hole(340,99,18);[['Karzeł',70],['Planeta',161],['Gwiazda\nneutronowa',252],['Czarna\ndziura',340]].forEach(([s,x])=>s.split('\n').forEach((row,i)=>label(row,x,163+i*19,13)));label('osobne skale rozmiaru',200,222,14);
  }else if(id==='orbity'){
   const p=clamp(t/.65);star(150,112,16,'#a6b5c8');star(217,112,11,'#baa4bb');const x=t<.65?mix(69,225,p):mix(225,365,(t-.65)/.35),y=t<.65?mix(43,143,p):mix(143,46,(t-.65)/.35);sphere(x,y,6,'#c1aa93');line([[58,35],[176,116],[227,143],[365,46]],'#c5afd7',.3);if(phase===2)arrow(x-30,y+22,x-7,y+6);label('bliskie przejście wymienia energię',200,220,14);
  }else if(id==='ostatnie-blyski'){

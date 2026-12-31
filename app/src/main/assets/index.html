@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-language-loading>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./earth.css"/>
   <link rel="stylesheet" href="./future.css"/>
   <link rel="stylesheet" href="./observation-gallery.css"/>
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./language-loader.mjs"></script>
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -116,6 +116,7 @@
   <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
     <header class="dialog-header"><h2 id="settings-title">Ustawienia</h2><button class="icon-button dialog-close" aria-label="Zamknij ustawienia"><svg><use href="#i-close"/></svg></button></header>
     <div class="settings-content compact-settings">
+      <div class="language-setting"><span id="language-label">Język aplikacji</span><div class="language-options" role="group" aria-labelledby="language-label"><button type="button" data-language="pl" lang="pl" aria-pressed="true">Polski</button><button type="button" data-language="en" lang="en" aria-pressed="false">English</button></div></div>
       <div class="setting-row"><label for="music-toggle">Muzyka w tle</label><button id="music-toggle" class="switch" role="switch" aria-checked="true" aria-label="Muzyka w tle"><span></span></button></div>
       <div class="range-row"><label for="effects-volume">Głośność dźwięków</label><output id="effects-value" for="effects-volume">40%</output><input id="effects-volume" type="range" min="0" max="100" value="40"/></div>
       <div class="range-row"><label for="text-size">Rozmiar tekstu</label><output id="text-value" for="text-size">100%</output><input id="text-size" type="range" min="100" max="125" value="100" step="5"/></div>

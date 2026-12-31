@@ -1,3 +1,4 @@
+import {wikiUrl} from './language.mjs';
 import {explanationPanels,installExplanations} from './stellar-explanation-ui.mjs';
 import {topicExplanations} from './stellar-explanations.mjs';
 import { guideChapters } from './guide-chapters.mjs';
@@ -22,7 +23,7 @@ import {sceneCollections} from './observation-data.mjs';
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const link = (url,label,classes='reference-link') => `<a class="${classes}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}<span aria-hidden="true">↗</span></a>`;
-const wiki = (slug,label='Czytaj w Wikipedii') => link(`https://pl.wikipedia.org/wiki/${encodeURIComponent(slug)}`,label,'reference-link wiki-link');
+const wiki = (slug,label='Czytaj w Wikipedii') => link(wikiUrl(slug),label,'reference-link wiki-link');
 const termHelp=text=>{const ids=findTerms(text);return ids.length?`<details class="quiz-term-help"><summary>Przypomnij pojęcia <span aria-hidden="true">+</span></summary><div>${ids.map(termButton).join('')}</div></details>`:'';};
 
 export class GuideLesson {
@@ -110,6 +111,8 @@ export class GuideLesson {
     this.calendar=this.chapter.id==='history'?new CosmicCalendar($('#epoch-kalendarz'),{openDialog:this.openDialog,closeDialog:this.closeDialog}):null;
     $('#lesson').dataset.chapter=id;
   }
+  languageSnapshot(){const sessions={};for(const[id,quiz]of this.sessions)if(quiz)sessions[id]=quiz.snapshot(guideChapters[id].questions);if(this.quiz)sessions[this.chapter.id]=this.quiz.snapshot(this.chapter.questions);const top=this.scroller.getBoundingClientRect().top,section=[...this.scroller.querySelectorAll('.epoch')].find(e=>{const r=e.getBoundingClientRect();return r.top<=top+120&&r.bottom>top+120;});const anchor=section?{id:section.id,offset:section.getBoundingClientRect().top-top}:null;return {chapter:this.chapter.id,anchor,scroll:this.scroller.scrollTop,path:this.activePath?.id,pathScroll:$('#stellar-path-scroll').scrollTop,sessions};}
+  restoreLanguageSnapshot(saved){if(!guideChapters[saved?.chapter])return;this.selectChapter(saved.chapter);for(const[id,state]of Object.entries(saved.sessions||{})){if(!guideChapters[id])continue;const quiz=HistoryQuiz.restore(state,guideChapters[id].questions);if(quiz)this.sessions.set(id,quiz);}this.quiz=this.sessions.get(saved.chapter)||null;}
   enter(){this.scroller.scrollTop=0;this.updateBest();this.refresh();}
   leave(){this.pauseVisuals();this.closePath();}
   pauseVisuals(){this.labs?.pause();this.animator.stop();this.figures.pauseAll();this.pathPlayer?.pause();}

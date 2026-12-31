@@ -2,10 +2,11 @@ import { Atmosphere } from './audio.mjs';
 import { SpaceBackdrop } from './space.mjs';
 import { ChapterBrowser } from './chapters.mjs';
 import { GuideLesson } from './history.mjs';
+import {language,attachLanguageSettings,takeLanguageReturn} from './language.mjs';
 
 const $ = selector => document.querySelector(selector);
 const key = 'ultimate-universe-preferences-v1';
-const defaults = { music: true, musicVolume: 30, effects: true, effectsVolume: 40, textSize: 100, reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false };
+const defaults = { language, music: true, musicVolume: 30, effects: true, effectsVolume: 40, textSize: 100, reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false };
 const preferences = { ...defaults };
 try {
   const saved = JSON.parse(localStorage.getItem(key));
@@ -52,7 +53,7 @@ function closeDialog(dialog) {
   const animation = dialog.animate([{ opacity: current.opacity, transform: current.transform }, { opacity: 0, transform: dialog.classList.contains('navigation-dialog') ? 'translateX(-100%)' : 'translateY(8px) scale(.99)' }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)' });
   animation.finished.catch(() => {}).then(() => { dialog.classList.remove('closing'); dialog.close(); });
 }
-function setScene(value) {
+function setScene(value,{instant=false}={}) {
   const revision = ++navigationRevision;
   const previous = scene;
   scene = value;
@@ -67,9 +68,9 @@ function setScene(value) {
     const heading = $(value === 'home' ? '#app-title' : value === 'lesson' ? '#history-title' : previous === 'lesson' ? `#${lesson.chapter.cardId}` : '#explore-title');
     if (!heading.matches('[role="button"]')) heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    if (!document.startViewTransition && !preferences.reduceMotion) $(`#${value}`).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if (!instant && !document.startViewTransition && !preferences.reduceMotion) $(`#${value}`).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
   };
-  if (document.startViewTransition && !preferences.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!instant && document.startViewTransition && !preferences.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     viewTransition = document.startViewTransition(update); viewTransition.finished.catch(() => {});
   } else update();
 }
@@ -131,3 +132,15 @@ window.universeGuide = {
   }
 };
 apply();
+attachLanguageSettings(()=>({version:1,scene,chapterScroll:$('#chapter-scroll').scrollTop,lesson:lesson.languageSnapshot()}));
+const languageReturn=takeLanguageReturn();
+if(languageReturn){
+ lesson.restoreLanguageSnapshot(languageReturn.lesson);
+ const next=['home','explore','lesson'].includes(languageReturn.scene)?languageReturn.scene:'home';
+ setScene(next,{instant:true});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(next==='lesson'){if(languageReturn.lesson?.path){lesson.openPath(languageReturn.lesson.path);$('#stellar-path-scroll').scrollTop=languageReturn.lesson.pathScroll||0;}else{const anchor=languageReturn.lesson?.anchor,target=anchor?document.getElementById(anchor.id):null;if(target)lesson.scroller.scrollTop+=target.getBoundingClientRect().top-lesson.scroller.getBoundingClientRect().top-anchor.offset;else lesson.scroller.scrollTop=languageReturn.lesson?.scroll||0;}}
+  if(next==='explore')$('#chapter-scroll').scrollTop=languageReturn.chapterScroll||0;
+  openDialog('settings-dialog');
+ }));
+}

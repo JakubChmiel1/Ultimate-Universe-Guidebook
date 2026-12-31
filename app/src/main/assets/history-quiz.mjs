@@ -19,6 +19,10 @@ export class HistoryQuiz {
     this.results.push({id:this.current.id,topic:this.current.topic,selected:value,correct:value===this.current.correct});
   }
   next(){if(this.answered)this.index++;}
+  snapshot(bank){const byId=new Map(bank.map(q=>[q.id,q]));return {index:this.index,questions:this.questions.map(q=>({id:q.id,order:q.answers.map(a=>byId.get(q.id).answers.indexOf(a))})),results:this.results.map(r=>({id:r.id,selected:byId.get(r.id).answers.indexOf(r.selected)}))};}
+  static restore(saved,bank){
+    try{if(!saved||saved.questions.length!==bank.length||!Number.isInteger(saved.index)||saved.index<0||saved.index>bank.length)return null;const byId=new Map(bank.map(q=>[q.id,q]));if(new Set(saved.questions.map(q=>q.id)).size!==bank.length)return null;const quiz=new HistoryQuiz(bank);quiz.questions=saved.questions.map(row=>{const q=byId.get(row.id);if(!q||row.order.length!==3||new Set(row.order).size!==3||row.order.some(i=>![0,1,2].includes(i)))throw Error();return {...q,answers:row.order.map(i=>q.answers[i])};});quiz.index=saved.index;if(saved.results.length<quiz.index||saved.results.length>Math.min(bank.length,quiz.index+1))return null;quiz.results=saved.results.map((r,i)=>{const q=byId.get(r.id);if(!q||quiz.questions[i].id!==r.id||![0,1,2].includes(r.selected))throw Error();const selected=q.answers[r.selected];return {id:q.id,topic:q.topic,selected,correct:selected===q.correct};});return quiz;}catch{return null;}
+  }
 }
 const key='universe-history-best-v1';
 export function readBest(storage,recordKey=key,total=questions.length){

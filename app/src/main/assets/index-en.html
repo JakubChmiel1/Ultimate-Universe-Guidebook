@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-language-loading>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#050509"/>
+  <meta name="description" content="Ultimate Universe Guidebook. Big questions about space, simple explanations and space to explore."/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"/>
+  <title>Ultimate Universe Guidebook</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml"/>
+  <link rel="preload" href="./fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin/>
+  <link rel="stylesheet" href="./theme.css"/>
+  <link rel="stylesheet" href="./history.css"/>
+  <link rel="stylesheet" href="./stellar.css"/>
+  <link rel="stylesheet" href="./planet.css"/>
+  <link rel="stylesheet" href="./galaxy.css"/>
+  <link rel="stylesheet" href="./solar.css"/>
+  <link rel="stylesheet" href="./earth.css"/>
+  <link rel="stylesheet" href="./future.css"/>
+  <link rel="stylesheet" href="./observation-gallery.css"/>
+  <script type="module" src="./language-loader.mjs"></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.8 2.4-2.5.5-1.6 2.8 1.7 2v2.6l-1.7 2 1.6 2.8 2.5.5L9 21h6l.8-2.4 2.5-.5 1.6-2.8-1.7-2v-2.6l1.7-2-1.6-2.8-2.5-.5L15 3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4Zm5 5 5 6m-5 0 5-6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="16" rx="3.5" ry="3"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4H4v16h5m5-14 6 6-6 6M8 12h12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19c-.6 1 .1 2 1 2h14c.9 0 1.6-1 1-2L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  </defs></svg>
+  <canvas id="space-background" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button settings-open" aria-label="Open settings" aria-haspopup="dialog"><svg><use href="#i-settings"/></svg></button>
+    </header>
+    <main id="main">
+      <section id="home" class="home-view" aria-labelledby="app-title">
+        <div class="start-menu">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="universe-emblem" viewBox="0 0 160 160" fill="none">
+              <defs>
+                <radialGradient id="emblem-aura"><stop stop-color="#7657c4" stop-opacity=".24"/><stop offset="1" stop-color="#7657c4" stop-opacity="0"/></radialGradient>
+                <linearGradient id="emblem-planet" x1="50" y1="45" x2="108" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#b7a4ef"/><stop offset=".42" stop-color="#7263b5"/><stop offset="1" stop-color="#342c65"/></linearGradient>
+                <linearGradient id="emblem-ring" x1="17" y1="111" x2="144" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#7774ca"/><stop offset=".5" stop-color="#d2bbf5"/><stop offset="1" stop-color="#edb98d"/></linearGradient>
+                <clipPath id="emblem-clip"><circle cx="80" cy="80" r="34"/></clipPath>
+              </defs>
+              <circle cx="80" cy="80" r="77" fill="url(#emblem-aura)"/>
+              <circle cx="80" cy="80" r="57" stroke="#9c8ac4" stroke-width=".65" stroke-opacity=".2"/>
+              <ellipse cx="80" cy="80" rx="68" ry="22" transform="rotate(-28 80 80)" stroke="#b1a1d6" stroke-width="1.7" stroke-opacity=".6"/>
+              <g class="logo-planet">
+                <circle cx="80" cy="80" r="34" fill="url(#emblem-planet)"/>
+                <g clip-path="url(#emblem-clip)"><path d="M91 42c-21 25-16 58 13 77h23V41Z" fill="#292044" opacity=".55"/><path d="M41 66c21 6 40 2 61-8M41 80c24 6 44 1 61-7M47 94c24 3 35-1 48-5" stroke="#d0c0fa" stroke-width="4" stroke-opacity=".16"/></g>
+                <path d="M52 65a31 31 0 0 1 26-16" stroke="#ede3ff" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <path d="M20 106c-15 24 31 17 70-4s68-45 52-49" stroke="url(#emblem-ring)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M24 113c14 3 35-3 55-12" stroke="#d9c9f8" stroke-width="1" stroke-opacity=".55"/>
+              <g class="logo-satellite"><circle cx="137" cy="80" r="3" fill="#b9ceee"/><circle cx="137" cy="80" r="6" fill="#9fbce5" fill-opacity=".1"/></g>
+              <path class="logo-spark" d="m117 30 2.4 6.6L126 39l-6.6 2.4L117 48l-2.4-6.6L108 39l6.6-2.4Z" fill="#e9bd94"/>
+              <circle cx="31" cy="47" r="1.7" fill="#b4a2d4"/><circle cx="107" cy="131" r="1.4" fill="#9aaacb"/>
+            </svg>
+          </div>
+          <h1 id="app-title" aria-label="Ultimate Universe Guidebook"><span class="title-ultimate">Ultimate</span><span class="title-universe">Universe</span><span class="title-guidebook">Guidebook</span></h1>
+          <div class="menu-actions"><button id="start-button" class="button primary"><span class="button-glyph" aria-hidden="true"><svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.5c0-.8.9-1.3 1.6-.9l9.1 6.5c.6.4.6 1.3 0 1.8l-9.1 6.5c-.7.4-1.6-.1-1.6-.9Z"/></svg></span><span>Start</span></button><button class="button quiet exit-open"><span class="button-glyph" aria-hidden="true"><svg><use href="#i-exit"/></svg></span><span>Exit</span></button></div>
+        </div>
+      </section>
+      <section id="explore" class="explore-view" hidden aria-labelledby="explore-title">
+        <div class="explore-controls"><button class="icon-button home-back" aria-label="Back to the home screen"><svg><use href="#i-arrow-left"/></svg></button><button id="navigation-open" class="icon-button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="navigation-dialog" aria-expanded="false"><svg><use href="#i-menu"/></svg></button></div>
+        <div id="chapter-scroll" class="chapter-scroll" tabindex="0" role="region" aria-label="Sections of the guide">
+          <div class="explore-content">
+            <header class="explore-heading"><h2 id="explore-title">Chapters</h2></header>
+            <div class="chapter-list">
+              <article id="historia-wszechswiata" class="chapter-card chapter-history" tabindex="-1" aria-labelledby="title-history"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/history.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">1 / THE BEGINNING OF EVERYTHING</span><h3 id="title-history">History of the Universe</h3><p>From the first moment to the cosmos we know.</p></div></article>
+              <article id="struktura-wszechswiata" class="chapter-card chapter-structure" tabindex="-1" aria-labelledby="title-structure"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/structure.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">2 / THE GREAT SPACE NETWORK</span><h3 id="title-structure">Structure of the Universe</h3><p>Galaxies, clusters and the space between them.</p></div></article>
+              <article id="ewolucja-gwiazd" class="chapter-card chapter-stars" tabindex="-1" aria-labelledby="title-stars"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/stars.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">3 / A LIFE WRITTEN IN LIGHT</span><h3 id="title-stars">Stellar Evolution</h3><p>The birth, transformations and last glow of the stars.</p></div></article>
+              <article id="powstawanie-planet" class="chapter-card chapter-planets" tabindex="-1" aria-labelledby="title-planets"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/planets.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">4 / WORLDS ARE CREATED FROM DUST</span><h3 id="title-planets">Planet Formation</h3><p>How particles of matter become new worlds.</p></div></article>
+              <article id="droga-mleczna" class="chapter-card chapter-galaxy" tabindex="-1" aria-labelledby="title-galaxy"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/milky-way.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">5 / OUR GALACTIC ADDRESS</span><h3 id="title-galaxy">Milky Way</h3><p>In the arms of the galaxy we call home.</p></div></article>
+              <article id="uklad-sloneczny" class="chapter-card chapter-solar" tabindex="-1" aria-labelledby="title-solar"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/solar-system.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">6 / AROUND OUR STAR</span><h3 id="title-solar">Solar System</h3><p>The sun, planets and their little companions.</p></div></article>
+              <article id="planeta-ziemia" class="chapter-card chapter-earth" tabindex="-1" aria-labelledby="title-earth"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/earth.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">7 / OUR BLUE DOT</span><h3 id="title-earth">Planet Earth</h3><p>An extraordinary world from which we look at the stars.</p></div></article>
+              <article id="przyszlosc-wszechswiata" class="chapter-card chapter-future" tabindex="-1" aria-labelledby="title-future"><div class="chapter-art" aria-hidden="true"><img class="chapter-illustration" src="./illustrations/future.svg" alt="" width="320" height="220" decoding="async"/></div><div class="chapter-copy"><span class="chapter-number">8 / FURTHER THAN TODAY</span><h3 id="title-future">Future of the Universe</h3><p>The further fate of stars, galaxies and space itself.</p></div></article>
+            </div>
+          </div>
+        </div>
+        <div id="chapter-scrollbar" class="chapter-scrollbar" role="scrollbar" tabindex="0" aria-label="Scrolling through sections" aria-controls="chapter-scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="scroll-track"><span class="scroll-thumb"></span></span></div>
+      </section>
+      <section id="lesson" class="lesson-view" hidden aria-labelledby="history-title">
+        <div class="explore-controls"><button id="history-back" class="icon-button" aria-label="Back to chapters"><svg><use href="#i-arrow-left"/></svg></button><button id="history-menu" class="icon-button" aria-label="Epochs of separation" aria-haspopup="dialog" aria-controls="history-navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button></div>
+        <div id="stellar-path-view" class="stellar-path-view" hidden><div id="stellar-path-scroll" class="history-scroll" tabindex="0" role="region" aria-label="The path of evolution"><div id="stellar-path-body"></div></div></div>
+        <div id="history-scroll" class="history-scroll" tabindex="0" role="region" aria-label="History of the Universe"><div id="history-content"></div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="navigation-dialog" class="navigation-dialog" aria-labelledby="navigation-title">
+    <header class="dialog-header"><div><div class="eyebrow">ULTIMATE UNIVERSE</div><h2 id="navigation-title">Your journey</h2></div><button class="icon-button" data-close="navigation-dialog" aria-label="Close navigation"><svg><use href="#i-close"/></svg></button></header>
+    <nav aria-label="Departments of the universe">
+      <button data-section="historia-wszechswiata"><span>1</span>History of the Universe<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="struktura-wszechswiata"><span>2</span>Structure of the Universe<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="ewolucja-gwiazd"><span>3</span>Stellar Evolution<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="powstawanie-planet"><span>4</span>Planet Formation<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="droga-mleczna"><span>5</span>Milky Way<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="uklad-sloneczny"><span>6</span>Solar System<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="planeta-ziemia"><span>7</span>Planet Earth<svg><use href="#i-chevron"/></svg></button>
+      <button data-section="przyszlosc-wszechswiata"><span>8</span>Future of the Universe<svg><use href="#i-chevron"/></svg></button>
+    </nav>
+  </dialog>
+  <dialog id="history-navigation" class="navigation-dialog" aria-labelledby="history-nav-title"><header class="dialog-header"><div><div class="eyebrow">CHAPTER 1</div><h2 id="history-nav-title">Select an era</h2></div><button class="icon-button" data-close="history-navigation" aria-label="Close epochs"><svg><use href="#i-close"/></svg></button></header><nav id="history-outline" aria-label="Epochs and test"></nav></dialog>
+  <dialog id="comic-dialog" class="learning-dialog comic-dialog" aria-labelledby="comic-title"><header class="dialog-header"><h2 id="comic-title">Animated story</h2><button class="icon-button" data-close="comic-dialog" aria-label="Close the comic"><svg><use href="#i-close"/></svg></button></header><div class="comic-body"><div class="comic-meta"><span id="comic-count" aria-live="polite"></span><button id="comic-replay" class="text-button">Repeat animation ↻</button></div><canvas id="comic-canvas" role="img" aria-describedby="comic-description"></canvas><div id="comic-steps" class="comic-steps" aria-hidden="true"></div><div class="comic-caption" aria-live="polite" aria-atomic="true"><span id="comic-date" class="eyebrow"></span><h3 id="comic-frame-title"></h3><p id="comic-description"></p><div id="comic-observations"></div></div><p class="diagram-note">Author&#39;s diagram · sizes and passage of time are conventional.</p></div><footer class="comic-controls"><button id="comic-prev" class="button secondary">← Back</button><button id="comic-next" class="button primary">Next →</button></footer></dialog>
+<dialog id="stellar-path-navigation" class="navigation-dialog" aria-labelledby="stellar-path-nav-title"><header class="dialog-header"><div><span class="eyebrow">THE PATH OF EVOLUTION</span><h2 id="stellar-path-nav-title">Path steps</h2></div><button class="icon-button" data-close="stellar-path-navigation" aria-label="Close stages"><svg><use href="#i-close"/></svg></button></header><nav id="stellar-path-outline" aria-label="List of stages of the path"></nav></dialog>
+  <dialog id="calendar-picker" class="learning-dialog calendar-picker" aria-labelledby="calendar-picker-title"><header class="dialog-header"><h2 id="calendar-picker-title">Select an event</h2><button class="icon-button" data-close="calendar-picker" aria-label="Close period selection"><svg><use href="#i-close"/></svg></button></header><div id="calendar-options" class="calendar-options" role="group" aria-label="Events in chronological order"></div></dialog>
+  <dialog id="history-quiz" class="learning-dialog quiz-dialog" aria-labelledby="quiz-title"><header class="dialog-header"><div class="quiz-heading"><h2 id="quiz-title">Quiz · History of the Universe</h2><button id="quiz-restart" class="quiz-restart"><span aria-hidden="true">↻</span>Start over</button></div><button class="icon-button" data-close="history-quiz" aria-label="Close the test"><svg><use href="#i-close"/></svg></button></header><div id="quiz-body"></div></dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-header"><h2 id="settings-title">Settings</h2><button class="icon-button dialog-close" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></header>
+    <div class="settings-content compact-settings">
+      <div class="language-setting"><span id="language-label">App language</span><div class="language-options" role="group" aria-labelledby="language-label"><button type="button" data-language="pl" lang="pl" aria-pressed="true">Polski</button><button type="button" data-language="en" lang="en" aria-pressed="false">English</button></div></div>
+      <div class="setting-row"><label for="music-toggle">Background music</label><button id="music-toggle" class="switch" role="switch" aria-checked="true" aria-label="Background music"><span></span></button></div>
+      <div class="range-row"><label for="effects-volume">Sound volume</label><output id="effects-value" for="effects-volume">40%</output><input id="effects-volume" type="range" min="0" max="100" value="40"/></div>
+      <div class="range-row"><label for="text-size">Text size</label><output id="text-value" for="text-size">100%</output><input id="text-size" type="range" min="100" max="125" value="100" step="5"/></div>
+      <div class="setting-row"><label for="motion-toggle">Reduce motion</label><button id="motion-toggle" class="switch" role="switch" aria-checked="false" aria-label="Reduce motion"><span></span></button></div>
+      <div class="setting-row"><label for="contrast-toggle">Higher contrast</label><button id="contrast-toggle" class="switch" role="switch" aria-checked="false" aria-label="Higher contrast"><span></span></button></div>
+    </div>
+    <footer class="settings-footer"><button class="button primary dialog-close">Done</button></footer>
+  </dialog>
+  <dialog id="exit-dialog" class="small-dialog" aria-labelledby="exit-title"><div class="dialog-symbol"><svg><use href="#i-exit"/></svg></div><h2 id="exit-title">See you soon<br/><em>among the stars.</em></h2><p>Do you want to close the app?</p><div class="confirm-actions"><button id="exit-confirm" class="button primary">Exit</button><button class="button secondary" data-close="exit-dialog">Stay in the app</button></div></dialog>
+  <dialog id="term-dialog" class="learning-dialog term-dialog" aria-labelledby="term-title"><header class="dialog-header"><h2 id="term-title" tabindex="-1">Glossary</h2><button class="icon-button" data-close="term-dialog" aria-label="Close explanation"><svg><use href="#i-close"/></svg></button></header><div class="term-body"><button id="term-back" class="text-button" hidden>← Previous explanation</button><div id="term-index"><label for="term-search">What word to explain?</label><input id="term-search" type="search" placeholder="E.g. atom, plasma, galaxy" autocomplete="off"/><p id="term-count" role="status"></p><div id="term-list"></div></div><div id="term-definition" hidden></div></div></dialog>
+  <dialog id="observation-dialog" class="learning-dialog observation-dialog" aria-labelledby="observation-title"><header class="dialog-header"><h2 id="observation-title">Observation gallery</h2><button class="icon-button" data-close="observation-dialog" aria-label="Close gallery"><svg><use href="#i-close"/></svg></button></header><div class="observation-scroll"><p id="observation-note" class="observation-note" hidden></p><div class="observation-meta"><span id="observation-kind"></span><span id="observation-count" role="status" aria-live="polite"></span></div><div class="observation-image-scroll"><p id="observation-status" role="status">Loading image…</p><img id="observation-image" alt="" decoding="async" hidden/></div><div class="observation-tools"><button type="button" id="observation-zoom" aria-pressed="false">Enlarge 2×</button></div><div id="observation-thumbs" class="observation-thumbs" aria-label="Pictures in the gallery"></div><div class="observation-copy"><h3 id="observation-subject"></h3><p id="observation-caption"></p><div class="observation-attribution"><p>Authors and development: <strong id="observation-credit"></strong></p><nav aria-label="Image source and terms of use"><a id="observation-source" target="_blank" rel="noopener noreferrer">Source page ↗</a><a id="observation-license" target="_blank" rel="noopener noreferrer"></a></nav></div></div></div><footer class="observation-controls"><button id="observation-prev" type="button">← Previous</button><button id="observation-next" type="button">Next →</button></footer></dialog>
+  <section id="closed-view" class="closed-view" hidden aria-labelledby="closed-title"><img src="./logo.svg" alt="" width="72" height="72"/><h2 id="closed-title">Space will wait.</h2><p>You can now close this tab.</p><button id="reopen-button" class="button primary">Return to the app</button></section>
+</body>
+</html>
